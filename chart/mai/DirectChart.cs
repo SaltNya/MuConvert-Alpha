@@ -11,6 +11,8 @@ public sealed class DirectChart
     public readonly List<(string Kind, int Grid, double Ms, string Value)> Events = [];
     public readonly List<ChartAnimation> Animations = [];
     public readonly List<(double Ms, string Value, string Stream)> Zones = [];
+    // Indices into Notes, in authored segment order for each continuous slide.
+    public readonly List<(int From, int To)> SlideConnections = [];
     public List<DirectNote> Notes = [];
 }
 
