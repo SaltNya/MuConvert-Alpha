@@ -41,9 +41,9 @@ NOISE_ZONE: 'X' ([AaBbDdEe] [1-8] | [Cc]);
 D_ZONE: [1-8] 'd';
 // AquaMai/Majdata 自定义滑条 code（Majdata 的 SC shape）：位置开头、中间至少一个命令字符（大写 Q/P/K）、以数字位置结尾，
 // 例如 3Q5K7、7Q1K3。标准 simai 中大写 Q/P/K 不作为记号出现（形状用的是小写 p/q），故不会误吞普通谱面。
-SLIDE_CODE: [1-8A-E] [0-9A-EPQK<>^-]* 'K' [0-9]; // Legacy SC requires its terminal K; P/Q without K is a selectable orbit.
+SLIDE_CODE: [1-8A-EPQ] [0-9A-EPQK<>^-]* 'K' [0-9] | 'K' [0-9]; // Terminal K distinguishes SC from selectable orbits. After *, the start may be omitted.
 
-SLIDE_TYPE: '-' | 'v' | '<'+ | '>'+ | '^' | 'p' | 'q' | 'pp' | 'qq' | 's' | 'z' | 'w' | 'rp' | 'rq' | 'V' KEY 'd'? | [PQ] ([0-9] | TOUCH_AREA);  // P/Q 后一个选择圈位置，再接终点
+SLIDE_TYPE: '-' | 'v' | '<'+ | '>'+ | '^' | 'p' | 'q' | 'pp' | 'qq' | 's' | 'z' | 'w' | 'rp' | 'rq' | 'V' (KEY 'd'? | TOUCH_AREA) | [PQ] ([0-9] | TOUCH_AREA);  // P/Q 后一个选择圈位置，再接终点
 slideType: SLIDE_TYPE;
 
 INT: [0-9];
@@ -56,7 +56,8 @@ CHART_END: 'E';// 谱面结束那个E
 // 时间轴命令：<SV*2> <SV*tap=2,hold=0.75> <HS*1.2> <BOUNCE*8:1> <SPAWN*1.225> 等。
 // Majdata commands end at the first '>' on the same line. A '<' in
 // a TEXT body is ordinary content, not a nested command or slide.
-COMMAND: '<' [A-Za-z]+ '*' ~[>\r\n]* '>';
+COMMAND: '<' [tT] [eE] [xX] [tT] '*' ( '"' ('\\' . | ~["\\])* '"' | ~[>"\r\n] )* '>'
+       | '<' [A-Za-z]+ '*' ~[>\r\n]* '>';
 
 MODIFIER: [bmxfc]; // c=SV 豁免；m=地雷。具体行为由语义层处理。
 modifiers: (MODIFIER | TAP_TO_STAR | STAR_TO_TAP | NO_STAR)*;
@@ -83,7 +84,7 @@ absulouteStepTag: (lp+='{')+ '#' number (rp+='}')+;
 metTag: (lp+='{')+ int (rp+='}')+;
 commandTag: COMMAND;
 
-note: noiseZone | borrowedNote | slide (sharedHeadSlide)* | slideCodeNote | tap | tapHold | KEY+ | hold | touchStar | touch | touchHold;
+note: noiseZone | borrowedNote | slide sharedHeadSlide* | slideCodeNote sharedHeadSlide* | tap | tapHold | KEY+ | hold | touchStar | touch | touchHold;
 // A noise region is a timeline event, with the same explicit duration forms as a slide.
 noiseZone: NOISE_ZONE slideDuration?;
 borrowedNote: (KEY | D_ZONE | TOUCH_AREA) borrowedCarrierPart* BORROW_PATH (borrowedCarrierPart | BORROW_PATH)*;
@@ -91,7 +92,7 @@ borrowedCarrierPart: noteSkin | radiusOverride | MODIFIER | TAP_TO_STAR | STAR_T
 
 // 自定义滑条 code 直通（3Q5K7[8:2] / 7Q1K3b[8:2]）：code 原样交给生成器，修饰符与时长照常解析。
 // 时长与修饰符顺序不固定：3Q5K7[8:2]、7Q1K3b[8:2]、7Q1K3[8:2]b 都要能解析。
-slideCodeNote: SLIDE_CODE slideDuration? modifiers slideDuration?; // tap+是因为，simai允许123这种语法、和1/2/3是等价的，但仅限tap之间。
+slideCodeNote: SLIDE_CODE modifiers (slideDuration modifiers)? noteSkin?; // tap+是因为，simai允许123这种语法、和1/2/3是等价的，但仅限tap之间。
 
 tap: (KEY | D_ZONE) noteSkin? modifiers;
 
@@ -125,12 +126,12 @@ waitTime: number;
 asBpm: number;
 
 // slide的起点和每一段的终点都支持touch区（A1/B1/C/E2/D5等），用于AquaMai mod的NMSSS自定义slide。
-slide: (tap | touchHead | holdSlideHead | touchHoldSlideHead) slideBody;
+slide: (tap | touchHead | holdSlideHead | touchHoldSlideHead) slideBody noteSkin?;
 // touch 头 slide 的起点：touch 区（A1/B2/C/E5）或 D 区位置（7d，Majdata 新版语法）。
 touchHead: TOUCH_AREA modifiers;
 // * 后跟可选起点键：官方 simai 里 * 后直接跟形状=同头第二条路径（起点=星头键）；*5-3 带起点键=链段续写
 // （起点=该键，合法谱面中=上一段终点）。没有 (KEY | TOUCH_AREA)? 时 *5-3 的 5 会被错误恢复吞掉。
-sharedHeadSlide: '*' (KEY | TOUCH_AREA | D_ZONE)? slideBody;
+sharedHeadSlide: '*' (slideCodeNote | (KEY | TOUCH_AREA | D_ZONE)? slideBody);
 
 slideBody // 根据Simai文档规定，分为两种情况。段间允许穿插modifiers（如?无头标记，常见写法如 2^4?rp2[...]）
     : slideType (KEY | TOUCH_AREA | D_ZONE) (modifiers slideType (KEY | TOUCH_AREA | D_ZONE))* modifiers slideDuration modifiers // 只有最后一段星星有时间指定

@@ -27,8 +27,12 @@ public static class StatisticsUtils
     // 该实现等同于游戏DLL中的Manager.NotesReader.getProgJudgeGrid
     private static Rational GetProgJudgeGrid(decimal bpm, int progJudgeBpm = 240)
     {
-        int exp = (int)Math.Floor(Math.Log2((double)bpm / progJudgeBpm)); // 相比于一拍，应该加倍的次数
-        exp = Math.Clamp(exp, -5, 2); // 游戏DLL中的getProgJudgeGrid函数实现，满足输出范围一定在(3/384~384/384)之间（对应7.5<=bpm<1920），对超出上述范围的bpm会把结果clamp保持在这个范围内。因此我们也保持完全相同的实现。
+#if NETFRAMEWORK
+        int exp = (int)Math.Floor(Math.Log((double)bpm / progJudgeBpm, 2));
+#else
+        int exp = (int)Math.Floor(Math.Log2((double)bpm / progJudgeBpm));
+#endif // 相比于一拍，应该加倍的次数
+        exp = Math.Max(-5, Math.Min(2, exp)); // 游戏DLL中的getProgJudgeGrid函数实现，满足输出范围一定在(3/384~384/384)之间（对应7.5<=bpm<1920），对超出上述范围的bpm会把结果clamp保持在这个范围内。因此我们也保持完全相同的实现。
         return (Rational)Math.Pow(2, exp) / 4; // 除以4是因为，progJudgeBpm下的Grid是一拍，一拍是1/4小节
     }
     

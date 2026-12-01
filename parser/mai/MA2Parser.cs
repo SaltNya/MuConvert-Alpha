@@ -91,7 +91,14 @@ public class MA2Parser : IParser<MaiChart>
             {
                 chart.HasVisualCommands = true;
                 if (cmd == "NZONE" && !AquaMai.ChartVisuals.NoiseZoneSpec.TryDecode(values[3], out _)) Fail("Invalid NZONE", lineNo, line);
-                chart.Commands.Add((visualBar + new Rational(visualTick, RSL), cmd == "SVSP" ? "sv" : cmd == "NZONE" ? "noisezone" : cmd.ToLowerInvariant(), values[3]));
+                var commandTime = visualBar + new Rational(visualTick, RSL);
+                var commandValue = values[3];
+                if (commandValue.StartsWith("PT1|", StringComparison.Ordinal))
+                {
+                    var exact = AquaMai.ChartVisuals.PreciseTiming.Decode(ref commandValue, 0);
+                    commandTime = chart.BpmList.ConvertTime(0, (Rational)(decimal)(exact / 1000), 240, null);
+                }
+                chart.Commands.Add((commandTime, cmd == "SVSP" ? "sv" : cmd == "NZONE" ? "noisezone" : cmd.ToLowerInvariant(), commandValue));
             }
             else if (cmd == "CLK" && values.Length == 3 && int.TryParse(values[1], out var clkBar) && int.TryParse(values[2], out var clkTick))
             { // CLK指令，现在就是添加到Chart.ExplicitClocks即可。避免“不认识的指令报错”，同时作为ClockCount的override
@@ -243,6 +250,12 @@ public class MA2Parser : IParser<MaiChart>
                 if (starHeadText != null && note is Star starHead) { starHead.IsForcedStar = true; starHead.IsFakeRotate = starRotate; }
                 note.IsFake = fake;
                 if (visualText != null) { note.Visual = AquaMai.ChartVisuals.VisualNote.Decode(visualText); note.IgnoreSV = note.Visual.IgnoreSV; chart.HasVisualCommands = true; }
+                if (note.Visual?.ExactHeadMsec is double headTime)
+                {
+                    note.PresentationHeadOffset = chart.BpmList.ConvertTime(0, (Rational)(decimal)(headTime / 1000), 240, null) - note.Time;
+                    var tailTime = note.Visual.ExactTailMsec ?? headTime;
+                    note.PresentationTailOffset = chart.BpmList.ConvertTime(0, (Rational)(decimal)(tailTime / 1000), 240, null) - note.EndTime;
+                }
                 if (note is Tap ringNote) ringNote.IsDZone = dZone;
                 switch (md)
                 {

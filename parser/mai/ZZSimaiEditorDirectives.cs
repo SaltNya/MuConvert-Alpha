@@ -7,7 +7,7 @@ internal static class SimaiEditorDirectives
         var result = text.ToCharArray();
         var haveNote = false;
         var commands = System.Text.RegularExpressions.Regex.Matches(text, @"<[A-Za-z]+\*[^>\r\n]*>")
-            .ToDictionary(m => m.Index, m => m.Length);
+            .Cast<System.Text.RegularExpressions.Match>().ToDictionary(m => m.Index, m => m.Length);
         for (var i = 0; i < text.Length; i++)
         {
             if (commands.TryGetValue(i, out var commandLength))

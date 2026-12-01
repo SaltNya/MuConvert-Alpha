@@ -65,8 +65,13 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
         alerts.Add(alert);
     }
     
+#if NETFRAMEWORK
+    private static readonly Regex SharpComments = new Regex(@"(?<!\[[^\]]*|\{[^\}]*)#.*$", RegexOptions.Multiline);
+    private static Regex InlineSharpCommentRegex() => SharpComments;
+#else
     [GeneratedRegex(@"(?<!\[[^\]]*|\{[^\}]*)#.*$", RegexOptions.Multiline)]
     private static partial Regex InlineSharpCommentRegex(); // 这里仅处理#开头的注释，因为||开头的注释在语法文件里已经处理过了。
+#endif
 
     private static string StripBlockComments(string text)
     {
@@ -175,6 +180,13 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
         if (now != 0) throw new Exception(Locale.InstanceMultipleUsage);
         P.ChartContext root;
         
+        if (Direct)
+        {
+            animatedChart = AnimatedCommand.IsMatch(text);
+            // A SlideCode may carry a head modifier between its start key and first route command.
+            text = Regex.Replace(text, @"<(?i:[a-z]+)\*[^>]*>|(?<![a-zA-Z0-9])([1-8])([!?x]+)([A-PQ0-9]+K[1-8])", m =>
+                m.Groups[1].Success ? m.Groups[1].Value+m.Groups[3].Value+m.Groups[2].Value : m.Value);
+        }
         text = Preprocess(text); // 预处理
         
         try
@@ -247,6 +259,7 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
             }
             now = (now + step).CanonicalForm;
         }
+        ExpandScrollRamps();
         ApplyNoiseControls();
         ApplyFakeState();
         ApplyVisualState();
@@ -429,6 +442,7 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
         if (star <= 0) return true;
         var kind = inner[..star].ToLowerInvariant();
         var value = inner[(star + 1)..].Trim();
+        if (ReadAnimation(kind, ref value)) return true;
         if (AquaMai.ChartVisuals.MediaCommands.IsKind(kind))
         {
             if (chart.BpmList.Count == 0) AddDefaultBpm();
@@ -850,7 +864,8 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
             var segment = new SlideSegment((Slide)currNote!)
             {
                 Type = context.slideType()[i].GetText().StartsWith("V") &&
-                    ((slide.StartArea != "" && !slide.StartIsDZone) || context.TOUCH_AREA().Length > 0)
+                    ((slide.StartArea != "" && !slide.StartIsDZone) || context.TOUCH_AREA().Length > 0 ||
+                     context.slideType()[i].GetText()[1] is 'A' or 'B' or 'C' or 'D' or 'E')
                     ? SlideType.SLR // TouchSlide follows its explicit middle node.
                     : SlideTypeTool.FromSimai(context.slideType()[i].GetText(), slide.EndKey, key,
                     slide.StartArea != "" || context.TOUCH_AREA().Length > 0 || context.D_ZONE().Length > 0),
@@ -897,12 +912,12 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
         else throw Utils.Fail("duration的个数不对"); // 已经在语法层做过检查了，所以这个分支按说是永远不会命中的。
 
         ApplyModifiers(context.modifiers(), slide, false);
-        if (slide.HasSelectableOrbit)
+        if (slide.HasNativeTouchGeometry)
         {
-            // Validate only the new selector syntax; preserve raw legacy SC.
+            // Validate explicit selectors and Touch corners; preserve raw legacy SC.
             // The actual reference refuses zero-length C orbits and mixed
             // Touch paths containing key-only shapes such as wifi/thunder.
-            var error = "Invalid selectable-orbit slide";
+            var error = "Invalid native TouchSlide";
             if (!AquaMai.Alpha053.Core.SlidePathParser.TryParsePath(
                     slide.GetTouchPathExpression() + "[4:1]", out var path) ||
                 !AquaMai.Alpha053.Core.SlideSyntaxValidator.TryValidate(path, out error))
@@ -991,6 +1006,7 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
         
         currNote = result;
         VisitSlideBody(context.slideBody());
+        ReadNoteSkin(context.noteSkin(), result);
         CompleteHoldSlideHead(result, context);
         return result;
     }
@@ -1000,63 +1016,22 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
     /// 于是整段 code 原样交给生成器写进 ma2 自定义滑条第 7 列（游戏端 AquaMai SlideCodeParser 解析）。
     /// 起点是环键 → 星头 NMSTR 系列；起点是 touch/D 区 → NMSTP 系列。</summary>
     public sealed override object VisitSlideCodeNote(P.SlideCodeNoteContext context)
-    {
-        currContext = context;
-        var code = context.SLIDE_CODE().GetText();
-        if (code.All(c => "1234567890ABCPQK".Contains(c)) &&
-            !AquaMai.ChartVisuals.CanonicalSlideCodeParser.TryParse(code, out _, out var codeError))
-        {
-            AddAlert(Error, codeError);
-            throw new ConversionException(alerts);
-        }
-        var result = new Slide(chart, now) { RawCustomCode = code };
-
-        var c0 = code[0];
-        if (c0 >= '1' && c0 <= '8')
-        {
-            result.Key = c0 - '0';
-            result.OwnHead = new Star(new Tap(chart, now) { Key = result.Key });
-        }
-        else
-        { // touch/D 区起点：与 touchHead 同样处理（无普通星头，记录 StartArea）
-            var headText = code.Length >= 2 && code[1] == 'd' ? code[..2] : code[..1];
-            (result.StartArea, result.Key) = ParseTouchArea(headText);
-        }
-
-        currNote = result; // Duration must belong to this SC slide, including at chart start.
-        var durationSet = false;
-        foreach (var child in context.children ?? [])
-        {
-            if (child is P.SlideDurationContext durCtx && !durationSet)
-            {
-                durationSet = true;
-                var (waitTime, duration) = ((Duration?, Duration))VisitSlideDuration(durCtx);
-                if (waitTime != null) result.WaitTime = waitTime;
-                result.Duration = duration;
-            }
-        }
-
-        ApplyModifiers([context.modifiers()], result, false);
-        // code 语法里没有单独的头修饰符位置（b/m/x 写在 code 之后，覆盖整条星星），
-        // 因此把头一并同步：7Q1K3b → BRSSS + BRSTR。
-        if (result.OwnHead != null)
-        {
-            result.OwnHead.IsBreak = result.IsBreak;
-            result.OwnHead.IsMine = result.IsMine;
-            result.OwnHead.IsEx = result.IsEx;
-        }
-        return result;
-    }
+        => ReadSlideCode(context);
 
     public sealed override object VisitSharedHeadSlide(P.SharedHeadSlideContext context)
     {
+        if (context.slideCodeNote() != null)
+        {
+            if (currNote is not Slide previous) throw Utils.Fail("同头星星，找不到上一条");
+            return ReadSlideCode(context.slideCodeNote(), previous);
+        }
         currContext = context;
         var result = new Slide(chart, now);
         if (currNote is Slide prevSlide)
         {
             result.SharedHeadWith = prevSlide.SharedHeadWith??prevSlide;
-            result.StartArea = prevSlide.StartArea; // 同头星星继承起点的区域（touch区也继承）
-            result.StartIsDZone = prevSlide.StartIsDZone;
+            result.StartArea = result.SharedHeadWithRoot.StartArea; // 同头星星继承起点的区域（touch区也继承）
+            result.StartIsDZone = result.SharedHeadWithRoot.StartIsDZone;
             // 链段续写（*5-3 带显式起点键）：段起点=该键（合法谱面中=上段终点），供段类型计算/生成器取起点。
             // 无键的同头（*-6）：起点=星头键（Slide.Key 经 SharedHeadWith 链到树根），此处不设 override。
             var startKeyTok = context.KEY();       // (KEY | TOUCH_AREA | D_ZONE)? 可选 → 单元素访问器，null=缺省

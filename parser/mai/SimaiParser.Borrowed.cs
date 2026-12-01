@@ -27,7 +27,14 @@ public partial class SimaiParser
             geometrySource.Append(character);
             if (character == ']') depth--;
         }
-        return geometrySource.ToString();
+        var text = geometrySource.ToString();
+        // The reference parser reads a carrier skin immediately after the position.
+        // Authors can also put it after the route and head modifiers (e.g. 1$~[5v4[4:1]]~[star.png]).
+        int skin = text.LastIndexOf("~[", StringComparison.Ordinal);
+        if (skin > 0 && text.EndsWith(']') && NoteSkin.Normalize(text.Substring(skin + 2, text.Length - skin - 3), out _) &&
+            SlidePathParser.TryReadPosition(text, 0, out _, out int afterPosition) && skin > afterPosition)
+            return text.Substring(0, afterPosition) + text.Substring(skin) + text.Substring(afterPosition, skin - afterPosition);
+        return text;
     }
     private BorrowedNote BuildBorrowedNote(string source)
     {

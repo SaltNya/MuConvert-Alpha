@@ -49,7 +49,7 @@ public class Maidata : Dictionary<string, string>
         var content = new StringBuilder();
         foreach (var line in maidataTxt.EnumerateLines())
         {
-            if (line.Length > 0 && line[0] == '&' && !IsSectionMarker(line))
+            if (line.Length > 0 && line[0] == '&' && !IsSectionMarker(line.ToString()))
             {
                 // 找到了新的标签，把旧的放进去
                 _putKey(key, content);
@@ -64,7 +64,7 @@ public class Maidata : Dictionary<string, string>
             }
         }
         _putKey(key, content);
-        if (key == null) throw new Exception(Locale.InvalidMaidataFile); // 全程没看到任何标签
+        if (key == null) throw new FormatException(Locale.InvalidMaidataFile); // 全程没看到任何标签
     }
     
     private void _putKey(string? key, StringBuilder content)
@@ -79,8 +79,8 @@ public class Maidata : Dictionary<string, string>
         this[key] = value;
     }
 
-    private static bool IsSectionMarker(ReadOnlySpan<char> line) =>
-        EditorDirectiveScanner.TryRead(line.ToString(), 0, out var directive) &&
+    private static bool IsSectionMarker(string line) =>
+        EditorDirectiveScanner.TryRead(line, 0, out var directive) &&
         directive.kind is EditorDirectiveKind.SectionReset or EditorDirectiveKind.SectionColor;
 
     private (Dictionary<int, MaidataLevel>, Dictionary<string, string>) _splitLevels()

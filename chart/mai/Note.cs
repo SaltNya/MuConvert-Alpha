@@ -19,6 +19,10 @@ public abstract class Note: BaseNote
     public bool IsFake; // Render-only: no input, judgment, score or hit effect.
     public bool IgnoreSV;
     public AquaMai.ChartVisuals.VisualNote? Visual;
+    // Sub-tick presentation offsets imported from MA2; move with the note when
+    // an editor shifts the chart, without moving its native judgment grid.
+    internal Rational PresentationHeadOffset = 0;
+    internal Rational PresentationTailOffset = 0;
     public string? Skin;
 
     public int FalseEachIdx = 0; // 如果>0，表示这是一个伪双押，数字越大、延后的时刻越多
@@ -78,6 +82,8 @@ public class Tap(MaiChart chart, Rational time) : Note(chart, time)
         IgnoreSV = inTake.IgnoreSV;
         IsFirework = inTake.IsFirework;
         Visual = inTake.Visual;
+        PresentationHeadOffset = inTake.PresentationHeadOffset;
+        PresentationTailOffset = inTake.PresentationTailOffset;
         Skin = inTake.Skin;
         IsDZone = inTake.IsDZone;
         FalseEachIdx = inTake.FalseEachIdx;

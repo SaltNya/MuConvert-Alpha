@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+using static MuConvert.mai.SlidePathEncoding;
+using System.Globalization;
 using System.Text;
 using MuConvert.generator;
 using MuConvert.utils;
@@ -91,7 +92,16 @@ GENERATED_BY	MuConvert v{8}
     // 该音符的曲线类型键 = s{N}，只吃本流的 `SVSP/HS ... s{N}=...` 类型化曲线，
     // 与主谱全局/普通类型曲线完全隔离）。流内变速由曲线驱动，不再内嵌单点倍率。
     protected MA2Line AppendStreamId(MA2Line line, Note note)
-        => AppendStreamId(AppendVisualMarker(AppendFakeMarker(AppendNoteSkinMarker(AppendTouchRadiusMarker(AppendStarHeadMarker(AppendFireworkMarker(line, note), note), note), note), note.IsFake), note.Visual), note.StreamId);
+    {
+        if (chart.HasVisualCommands && note.Visual != null)
+        {
+            var offset = note.Visual.ReferenceMotion || note is BorrowedNote
+                ? new Rational(note.FalseEachIdx, 128) : new Rational(note.FalseEachIdx, RSL);
+            note.Visual.ExactHeadMsec = (double)chart.ToSecond(note.Time + offset + note.PresentationHeadOffset) * 1000;
+            note.Visual.ExactTailMsec = (double)chart.ToSecond(note.EndTime + offset + note.PresentationTailOffset) * 1000;
+        }
+        return AppendStreamId(AppendVisualMarker(AppendFakeMarker(AppendNoteSkinMarker(AppendTouchRadiusMarker(AppendStarHeadMarker(AppendFireworkMarker(line, note), note), note), note), note.IsFake), note.Visual), note.StreamId);
+    }
 
     private static MA2Line AppendFireworkMarker(MA2Line line, Note note)
         => note is Tap { IsFirework: true } ? line with { Extra = line.Extra.Length == 0 ? "FW1" : line.Extra + "\tFW1" } : line;
@@ -150,7 +160,7 @@ GENERATED_BY	MuConvert v{8}
     {
         List<MA2Line> result = [];
 
-        if (slide.Visual?.ReferenceMotion == true && !slide.HasSelectableOrbit && slide.RawCustomCode == null && slide.StartArea == "" &&
+        if (slide.Visual?.ReferenceMotion == true && !slide.HasNativeTouchGeometry && slide.RawCustomCode == null && slide.StartArea == "" &&
             slide.segments.All(s => s.EndArea == "" && s.RawShape != "w" && s.Type != SlideType.SF_))
         {
             var visualRoute = BuildNativeDCode(slide);
@@ -159,7 +169,7 @@ GENERATED_BY	MuConvert v{8}
         }
 
         // 自定义 slide（任一端点是 touch 区，或 code 直通如 3Q5K7，AquaMai mod）：NMSSS/BRSSS/MNSSS/MBSSS + 星头
-        if (slide.HasSelectableOrbit || UsesNativeDGeometry(slide) || slide.StartArea != "" || slide.segments.Any(s => s.EndArea != "") || slide.RawCustomCode != null)
+        if (slide.HasNativeTouchGeometry || UsesNativeDGeometry(slide) || slide.StartArea != "" || slide.segments.Any(s => s.EndArea != "") || slide.RawCustomCode != null)
             return AddCustomSlide(slide, bar, tick);
 
         if (slide.OwnHead != null)
@@ -248,7 +258,7 @@ GENERATED_BY	MuConvert v{8}
     {
         List<MA2Line> result = [];
         var nativeD = UsesNativeDGeometry(slide);
-        var nativeTouch = slide.RawCustomCode == null && (slide.HasSelectableOrbit || slide.StartArea != "" || slide.segments.Any(s => s.EndArea != ""));
+        var nativeTouch = slide.RawCustomCode == null && (slide.HasNativeTouchGeometry || slide.StartArea != "" || slide.segments.Any(s => s.EndArea != ""));
         var tag = (slide.IsMine, slide.IsBreak) switch
         {
             (false, false) => "NMSSS",
@@ -340,14 +350,15 @@ GENERATED_BY	MuConvert v{8}
 
         // C 区起点（Key=0）时 start 字段必须输出 0，不能是 Key-1=-1——游戏端
         // PrepareBasicNoteData 用 MirrorInfo[mode, start] 查表，-1 会 IndexOutOfRange 崩溃（2026-08-25 实测修复）。
-        var start = slide.StartArea != "C" ? slide.Key - 1 : 0;
+        var startKey = slide.RawCustomCode != null && slide.startKeyOverride >= 0 ? slide.startKeyOverride : slide.Key;
+        var start = slide.StartArea != "C" ? startKey - 1 : 0;
         // end 列（0-7）会被游戏端 MirrorInfo → slideData.targetNote。touch 区终点
         // （B/C/D/E/A）的 end 列对渲染/判定无意义（真正的终点在 code 里），但 Star 头的
         // GetSlideLength(Straight, start, targetNote) 会把它当环键算出 len 0/1/7 →
         // Straight 路径表（仅 len2-6）OOB 刷红（2026-08-25 19ZZ 实测）。
         // 伪装成距起点 2 步的合法环键 (start+2)%8（len=2 必有路径，游戏端不崩）。
         // 注意 C 区起点时 start=0，EndKey-1 对 C 区终点是 -1（MirrorInfo 越界），也一并由伪装覆盖。
-        var end = lastSeg == null || lastSeg.EndArea != "" || code.StartsWith("DG1:") || slide.HasSelectableOrbit
+        var end = lastSeg == null || lastSeg.EndArea != "" || code.StartsWith("DG1:") || slide.HasNativeTouchGeometry
             ? (start + 2) % 8 : lastSeg.EndKey - 1;
         result.Add(AppendStreamId(new MA2Line(tag, bar, tick, start,
             $"{T(slide.WaitTime.Bar)}\t{T(slide.Duration.Bar)}\t{end}\t{code}"), slide));
@@ -356,7 +367,7 @@ GENERATED_BY	MuConvert v{8}
 
     private static bool UsesNativeDGeometry(Slide slide)
     {
-        if (slide.RawCustomCode != null || slide.HasSelectableOrbit || slide.segments.Count == 0) return false;
+        if (slide.RawCustomCode != null || slide.HasNativeTouchGeometry || slide.segments.Count == 0) return false;
         var hasD = slide.StartIsDZone || slide.segments.Any(s => s.EndIsDZone ||
             s.RawShape != null && s.RawShape.StartsWith("V", StringComparison.Ordinal) && s.RawShape.EndsWith("d", StringComparison.Ordinal));
         var hasReverse = slide.segments.Any(s => s.RawShape is "rp" or "rq");
@@ -369,193 +380,6 @@ GENERATED_BY	MuConvert v{8}
         // them with qq/pp draws a different orbit; import their geometry too.
         return (hasD || hasReverse || hasAdjacentStraight) && (slide.StartArea == "" || slide.StartIsDZone)
             && slide.segments.All(s => s.EndArea == "" || s.EndIsDZone);
-    }
-
-    private static string BuildNativeTouchCode(Slide slide)
-    {
-        return "TG1:" + slide.GetTouchPathExpression();
-    }
-
-    private static string? BuildNativeDCode(Slide slide)
-    {
-        var start = slide.startKeyOverride >= 0 ? slide.startKeyOverride : slide.Key;
-        if (slide.segments.Count == 1 && (slide.segments[0].RawShape == "w" || slide.segments[0].Type == SlideType.SF_))
-        {
-            var fan = slide.segments[0];
-            return $"DF1:{start}{(slide.StartIsDZone ? "d" : "")}w{fan.EndKey}{(fan.EndIsDZone ? "d" : "")}";
-        }
-        var expression = new StringBuilder("DG1:").Append(start);
-        if (slide.StartIsDZone) expression.Append('d');
-        var previousKey = start;
-        var previousD = slide.StartIsDZone;
-        var count = 0;
-        foreach (var segment in slide.segments)
-        {
-            var shape = segment.RawShape ?? segment.Type.ToSimai(segment.StartKey);
-            // A chained D wifi needs its own stem/fork transition; do not send
-            // it to the single-lane root.
-            if (shape == "w") return null;
-            if (shape == "-" && segment.EndKey == previousKey && segment.EndIsDZone == previousD) continue;
-            expression.Append(shape).Append(segment.EndKey);
-            if (segment.EndIsDZone) expression.Append('d');
-            previousKey = segment.EndKey;
-            previousD = segment.EndIsDZone;
-            count++;
-        }
-        return count > 0 ? expression.ToString() : null;
-    }
-
-    /// <summary>把1-indexed键位编码为自定义slide code的位置文本。
-    /// ""=按键环数字（NodeA），C=中心（NodeC），A=两键中间（NodeF），其余=字母+数字（B/D/E区）。
-    /// 规则：C(中心)之后禁止裸数字（游戏端 SlideCodeParser 报 digit should not follow 'C'），
-    /// 因此 C 之后接环键节点时必须先输出 'A' 切回环键区。</summary>
-    private static void AppendPos(StringBuilder sb, ref char currentCmd, string area, int key1)
-    {
-        switch (area)
-        {
-            case "":
-                // 数字=环键(NodeA)。C 之后禁止裸数字，B/E/D/F 区之后裸数字也会被游戏端
-                // 挂到该区（位置错），因此只要当前不是环键区就补 'A' 切回 NodeA。
-                // 已是环键区时也要补：游戏端要求 code[1] 必须是命令字符（"the 2nd char should be a command"），
-                // 起点后紧跟第二个环键节点（如 4-8 直线、v 折点、L 折点）会生成 "48..." 而被整条拒绝，
-                // 补成 "4A8..." 才合法（2026-09 实测 4 个难度共 9 条被拒绝）。
-                if (currentCmd != '\0')
-                {
-                    sb.Append('A');
-                }
-                currentCmd = 'A';
-                sb.Append(key1);
-                break;
-            case "C":
-                sb.Append('C');
-                currentCmd = 'C';
-                break;
-            case "A":
-                sb.Append('F').Append(key1); // A 区=相邻环键中间的触摸区，游戏端 NodeF
-                currentCmd = 'F';
-                break;
-            default:
-                sb.Append(area).Append(key1);
-                currentCmd = area[0];
-                break;
-        }
-    }
-
-    /// <summary>K(终点命令)之后的编码——游戏端 SlideCodeParser 要求 code 倒数第二字符必须是 'K'
-    /// （否则报 "should end with 'K' command"），即 K 后恰好 1 个字符：
-    /// 环键=裸数字（NodeEnd→环键），C=C，A=F，B/D/E=区字母（1 字符）。
-    /// 终点键号由 K 前最后一个节点（AppendPos 已输出完整 area+key）承担，
-    /// K 后的 1 字符只是满足校验/冗余标记。</summary>
-    private static void AppendEnd(StringBuilder sb, string area, int key1)
-    {
-        switch (area)
-        {
-            case "": sb.Append(key1); break; // NodeEnd+数字=环键终点
-            case "C": sb.Append('C'); break;
-            case "A": sb.Append('F'); break; // A 区终点：键号在 K 前节点（F+数字）
-            default: sb.Append(area[0]); break; // B/D/E：键号在 K 前节点
-        }
-    }
-
-    /// <summary>V折线的反射点：SLL=起点逆时针2格，SLR=顺时针2格。</summary>
-    /// <summary>弧线字符：源谱写了 &lt; &gt; p q pp qq s z w ^ 时以源谱为准。
-    /// Majdata 语义（MajdataView Assets/Scripts/Notes/TouchSlideDrop.cs AppendSegment）：
-    /// &gt; q qq rp z = 顺时针，&lt; p pp rq s w = 逆时针，^ = 最短方向。
-    /// 没有原始形状时返回 '\0'，由调用方回退到 seg.Type 映射。</summary>
-    private static char ArcCharFor(string? rawShape)
-    {
-        switch (rawShape)
-        {
-            case "^": return '^';
-            case ">" or "q" or "qq" or "rp" or "z": return '>';
-            case "<" or "p" or "pp" or "rq" or "s" or "w": return '<';
-        }
-
-        return '\0';
-    }
-
-    private static int ReflectKey(int startKey1, int delta) => (startKey1 - 1 + delta + 8) % 8 + 1;
-
-    /// <summary>生成自定义slide code（移植自MaiConverter的slide_to_code/merge_chain_code）。
-    /// 单段：start+body+K+终点；多段：每段body带节点、最后K+终点。w/v无法表达返回null。</summary>
-    private string? BuildSlideCode(Slide slide)
-    {
-        var hasD = slide.StartIsDZone || slide.segments.Any(s => s.EndIsDZone ||
-            s.RawShape != null && s.RawShape.StartsWith("V", StringComparison.Ordinal) && s.RawShape.EndsWith("d", StringComparison.Ordinal));
-        var sb = new StringBuilder(hasD ? "DG2:" : "");
-        var currentCmd = '\0';
-        void Node(string area, int key, bool dZone = false)
-            => AppendPos(sb, ref currentCmd, dZone ? "A" : area, dZone ? (key + 6) % 8 + 1 : key);
-        Node(slide.StartArea, slide.Key, slide.StartIsDZone);
-
-        var prevArea = slide.StartArea;
-        var prevKey = slide.Key;
-        var prevD = slide.StartIsDZone;
-        foreach (var seg in slide.segments)
-        {
-            var sameAsPrev = seg.EndArea == prevArea && seg.EndKey == prevKey && seg.EndIsDZone == prevD;
-            prevArea = seg.EndArea;
-            prevKey = seg.EndKey;
-            prevD = seg.EndIsDZone;
-            if (sameAsPrev)
-            {
-                // 起点 == 终点的段（如 8q8、6>6，出自 8bq8-6>6>Cb[1:8]）：Majdata 的 < > q p 都是以
-                // 屏幕中心为圆心的极坐标弧，起终点角度相同 → 角度差恒为 0 的**零长度段**
-                // （MajdataView Assets/Scripts/Notes/TouchSlideDrop.cs 用 Mathf.Repeat(start-end, 2π)，
-                //   同点必为 0），视觉上就是相邻两段直接相连 → 不输出任何节点；游戏端
-                // SlideCodeParser.NodeToNode 对同点节点同样直接忽略。
-                // 2026-09 一度输出"弧线 + 同点节点"制造绕中心整圈，与制谱器表现不符（用户反馈
-                // "和制谱器里呈现的效果不一样"）→ 已回退。
-                continue;
-            }
-            // 弧线字符一律由 seg.Type 映射（游戏端 NodeA..F + 弧线语法的中转类型）。
-            // 2026-09 曾尝试用源谱原始形状（q/qq/p/pp 等）直接当弧线字符，导致大量 SSS slide 方向颠倒
-            //（用户反馈"好多方向反了的SSSslide"）→ 已回退：源谱形状语义 ≠ 游戏端 code 的 < / > 语义。
-            if (hasD && seg.RawShape != null && seg.RawShape.StartsWith("V", StringComparison.Ordinal))
-            {
-                Node("", seg.RawShape[1] - '0', seg.RawShape.EndsWith("d", StringComparison.Ordinal));
-            }
-            else switch (seg.Type)
-            {
-                case SlideType.SI_ or SlideType.SSL or SlideType.SSR:
-                    break; // 无弧线，节点直接续
-                case SlideType.SCL:
-                    sb.Append('<');
-                    break;
-                case SlideType.SCR:
-                    sb.Append('>');
-                    break;
-                case SlideType.SUL or SlideType.SXL:
-                    sb.Append('>'); // 沿pp相反方向=Bend_R
-                    break;
-                case SlideType.SUR or SlideType.SXR:
-                    sb.Append('<'); // 沿qq相反方向=Bend_L
-                    break;
-                case SlideType.SV_:
-                {
-                    // v（V 形折线）到 touch/D 区端点：ma2 的 SV_ 只能用于环键端点，
-                    // 自定义 slide code 里没有 V，用"起点→环键折点→终点"两段折线近似（折点取最短方向的中间键）。
-                    var diff = (seg.EndKey - seg.StartKey + 8) % 8;
-                    var half = diff <= 4 ? (diff + 1) / 2 : -(8 - diff + 1) / 2;
-                    var mid = (seg.StartKey - 1 + half + 8) % 8 + 1;
-                    AppendPos(sb, ref currentCmd, "", mid);
-                    break;
-                }
-                case SlideType.SLL:
-                    AppendPos(sb, ref currentCmd, "", ReflectKey(seg.StartKey, -2)); // V折点
-                    break;
-                case SlideType.SLR:
-                    AppendPos(sb, ref currentCmd, "", ReflectKey(seg.StartKey, 2)); // V折点
-                    break;
-                default:
-                    return null; // v/w 无法表达
-            }
-            Node(seg.EndArea, seg.EndKey, seg.EndIsDZone);
-        }
-
-        sb.Append('K');
-        AppendEnd(sb, slide.segments[^1].EndIsDZone ? "A" : slide.segments[^1].EndArea, slide.segments[^1].EndKey);
-        return sb.ToString();
     }
 
     protected virtual MA2Line? AddTouch(Touch touch, int bar, int tick)
@@ -680,7 +504,11 @@ GENERATED_BY	MuConvert v{8}
             };
             if (tag == null) continue;
             var (bar, tick) = BT(cmd.Time);
-            result.AppendLine($"{tag}\t{bar}\t{tick}\t{cmd.Value}");
+            var value = cmd.Value;
+            if ((tag is "SVSP" or "HS" or "COLORV" or "SIZEV" or "ALPHAV") &&
+                Math.Abs((double)(chart.ToSecond(cmd.Time) - chart.ToSecond(bar + new Rational(tick, RSL)))) > .000000001)
+                value = AquaMai.ChartVisuals.PreciseTiming.Encode((double)chart.ToSecond(cmd.Time) * 1000, value);
+            result.AppendLine($"{tag}\t{bar}\t{tick}\t{value}");
         }
         result.AppendLine();
     }

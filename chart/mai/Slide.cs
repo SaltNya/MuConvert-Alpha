@@ -51,6 +51,9 @@ public class Slide : Note
     // A raw legacy SC code such as 3Q5K7 continues to use its original parser.
     public bool HasSelectableOrbit => RawCustomCode == null && segments.Any(s =>
         s.RawShape?.Length > 1 && s.RawShape[0] is 'P' or 'Q');
+    public bool HasTouchCorner => RawCustomCode == null && segments.Any(s =>
+        s.RawShape?.Length > 1 && s.RawShape[0] == 'V' && s.RawShape[1] is 'A' or 'B' or 'C' or 'D' or 'E');
+    public bool HasNativeTouchGeometry => HasSelectableOrbit || HasTouchCorner;
     internal string GetTouchPathExpression()
     {
         static string Position(string area, int key, bool dZone) => dZone ? key.ToString(System.Globalization.CultureInfo.InvariantCulture) + "d" : area == "C" ? "C" :
@@ -83,7 +86,9 @@ public class Slide : Note
     // 所有的SharedHeadWith的连接关系，会构成一棵树，其中只有树根节点有OwnHead且SharedHeadWith为null。
     public Slide SharedHeadWithRoot => SharedHeadWith != null ? SharedHeadWith.SharedHeadWithRoot : this;
 
-    public int EndKey => startKeyOverride >= 0 ? startKeyOverride : (segments.Count > 0 ? segments.Last().EndKey : Key);
+    public int EndKey => segments.Count > 0 ? segments[^1].EndKey
+        : RawCustomCode is { Length: > 1 } code && code[^2] == 'K' && code[^1] is >= '1' and <= '8' ? code[^1] - '0'
+        : startKeyOverride >= 0 ? startKeyOverride : Key;
     
     /// <summary>code 直通（RawCustomCode）没有 segment，总时长只能存这里。</summary>
     public Duration? RawDuration;

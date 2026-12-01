@@ -45,8 +45,8 @@ public static class Mathf
     public static float Round(float x)=>MathF.Round(x);
     public static int RoundToInt(float x)=>(int)MathF.Round(x);
     public static int CeilToInt(float x)=>(int)MathF.Ceiling(x);
-    public static float Clamp(float x,float a,float b)=>System.Math.Clamp(x,a,b);
-    public static int Clamp(int x,int a,int b)=>System.Math.Clamp(x,a,b);
+    public static float Clamp(float x,float a,float b)=>System.Math.Max(a,System.Math.Min(b,x));
+    public static int Clamp(int x,int a,int b)=>System.Math.Max(a,System.Math.Min(b,x));
     public static int Min(int x,int y)=>System.Math.Min(x,y);
     public static float DeltaAngle(float a,float b) { var d=Repeat(b-a,360);return d>180?d-360:d; }
     public static float LerpAngle(float a,float b,float t)=>a+DeltaAngle(a,b)*Clamp01(t);
@@ -56,8 +56,8 @@ public static class Mathf
     public static float Atan2(float y,float x)=>MathF.Atan2(y,x);
     public static float Cos(float x)=>MathF.Cos(x);
     public static float Sin(float x)=>MathF.Sin(x);
-    public static float Clamp01(float x)=>System.Math.Clamp(x,0,1);
-    public static float Repeat(float t,float length)=>System.Math.Clamp(t-MathF.Floor(t/length)*length,0,length);
+    public static float Clamp01(float x)=>Clamp(x,0f,1f);
+    public static float Repeat(float t,float length)=>Clamp(t-MathF.Floor(t/length)*length,0,length);
     public static float Lerp(float a,float b,float t)=>a+(b-a)*Clamp01(t);
     public static float SmoothStep(float a,float b,float t) { t=Clamp01(t); t=-2*t*t*t+3*t*t; return b*t+a*(1-t); }
 }

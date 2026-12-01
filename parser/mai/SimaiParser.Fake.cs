@@ -17,9 +17,9 @@ public partial class SimaiParser
             var pending = new List<(double, string, bool)>();
             foreach (var part in command.Value.Split(','))
             {
-                var pair = part.Split('=', 2, StringSplitOptions.TrimEntries);
-                var type = pair.Length == 2 ? pair[0].ToLowerInvariant() : "";
-                var value = pair[^1];
+                var pair = part.Split(new[] { '=' }, 2);
+                var type = pair.Length == 2 ? pair[0].Trim().ToLowerInvariant() : "";
+                var value = pair[^1].Trim();
                 var enabled = value.Equals("TRUE", StringComparison.OrdinalIgnoreCase) || value == "1";
                 var disabled = value.Equals("FALSE", StringComparison.OrdinalIgnoreCase) || value == "0";
                 if ((!enabled && !disabled) || (type.Length != 0 && !types.Contains(type)))

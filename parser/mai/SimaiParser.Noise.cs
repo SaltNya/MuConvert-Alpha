@@ -54,7 +54,9 @@ public partial class SimaiParser
                 controls.Entries.Add(new NoiseControls.Entry { Time = (double)(chart.ToSecond(c.Time) - chart.ToSecond(command.Time)), Kind = c.Kind, Value = text });
             }
             if (!NoiseControls.Decode(controls.Encode(), out var validated)) throw new ArgumentException("Invalid noise control");
-            chart.Commands[i] = (command.Time, command.Kind, new NoiseZoneSpec(zone.Sensor, zone.Duration, validated.Speed("hs", 0), validated).Encode());
+            var encoded = new NoiseZoneSpec(zone.Sensor, zone.Duration, validated.Speed("hs", 0), validated).Encode();
+            chart.Commands[i] = (command.Time, command.Kind, encoded);
+            if (Direct) chart.DirectZones.Add((command.Time, encoded, ""));
         }
     }
 }

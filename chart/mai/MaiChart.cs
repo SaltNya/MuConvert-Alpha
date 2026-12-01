@@ -12,6 +12,8 @@ public class MaiChart: BaseChart<Note>
      * Kind 为小写（sv/hs/bounce/spawn），Value 为 * 号后的原文。
      */
     public List<(Rational Time, string Kind, string Value)> Commands = [];
+    internal List<(Rational Time, ChartAnimation Change)> AnimationEvents = [];
+    internal List<(Rational Time, string Value, string Stream)> DirectZones = [];
     public bool HasVisualCommands;
 
     /**
@@ -40,6 +42,8 @@ public class MaiChart: BaseChart<Note>
     {
         var realOffset = _calcOffsetForShift(offset, bpm ?? StartBpm);
         base.Shift(offset, bpm);
+        AnimationEvents = AnimationEvents.Select(e => (e.Time + realOffset, e.Change)).ToList();
+        DirectZones = DirectZones.Where(e => e.Time + realOffset >= 0).Select(e => (e.Time + realOffset, e.Value, e.Stream)).ToList();
         Commands = Commands
             .Select(c => (Time: c.Time + realOffset, Kind: c.Kind, Value: c.Value))
             .Where(c => c.Time >= 0)

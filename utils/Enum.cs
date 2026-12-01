@@ -101,7 +101,7 @@ public static class SlideTypeTool
         throw new ArgumentException(string.Format(Locale.InvalidSlide, $"{startKey}{s}"));
     }
 
-    public static HashSet<string> SlideNames = Enum.GetNames<SlideType>().ToHashSet();
+    public static HashSet<string> SlideNames = Enum.GetNames(typeof(SlideType)).ToHashSet();
     
     public static bool IsSlide(string MA2Name)
     {

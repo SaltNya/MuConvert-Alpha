@@ -1176,9 +1176,9 @@ public partial class SimaiParser : Parser {
 		EnterRule(_localctx, 32, RULE_note);
 		int _la;
 		try {
-			State = 207;
+			State = 213;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,21,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,22,Context) ) {
 			case 1:
 				EnterOuterAlt(_localctx, 1);
 				{
@@ -1219,36 +1219,50 @@ public partial class SimaiParser : Parser {
 				{
 				State = 195;
 				slideCodeNote();
+				State = 199;
+				ErrorHandler.Sync(this);
+				_la = TokenStream.LA(1);
+				while (_la==T__12) {
+					{
+					{
+					State = 196;
+					sharedHeadSlide();
+					}
+					}
+					State = 201;
+					ErrorHandler.Sync(this);
+					_la = TokenStream.LA(1);
+				}
 				}
 				break;
 			case 5:
 				EnterOuterAlt(_localctx, 5);
 				{
-				State = 196;
+				State = 202;
 				tap();
 				}
 				break;
 			case 6:
 				EnterOuterAlt(_localctx, 6);
 				{
-				State = 197;
+				State = 203;
 				tapHold();
 				}
 				break;
 			case 7:
 				EnterOuterAlt(_localctx, 7);
 				{
-				State = 199;
+				State = 205;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 				do {
 					{
 					{
-					State = 198;
+					State = 204;
 					Match(KEY);
 					}
 					}
-					State = 201;
+					State = 207;
 					ErrorHandler.Sync(this);
 					_la = TokenStream.LA(1);
 				} while ( _la==KEY );
@@ -1257,28 +1271,28 @@ public partial class SimaiParser : Parser {
 			case 8:
 				EnterOuterAlt(_localctx, 8);
 				{
-				State = 203;
+				State = 209;
 				hold();
 				}
 				break;
 			case 9:
 				EnterOuterAlt(_localctx, 9);
 				{
-				State = 204;
+				State = 210;
 				touchStar();
 				}
 				break;
 			case 10:
 				EnterOuterAlt(_localctx, 10);
 				{
-				State = 205;
+				State = 211;
 				touch();
 				}
 				break;
 			case 11:
 				EnterOuterAlt(_localctx, 11);
 				{
-				State = 206;
+				State = 212;
 				touchHold();
 				}
 				break;
@@ -1321,14 +1335,14 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 209;
+			State = 215;
 			Match(NOISE_ZONE);
-			State = 211;
+			State = 217;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==T__8) {
 				{
-				State = 210;
+				State = 216;
 				slideDuration();
 				}
 			}
@@ -1381,7 +1395,7 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 213;
+			State = 219;
 			_la = TokenStream.LA(1);
 			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 369098752L) != 0)) ) {
 			ErrorHandler.RecoverInline(this);
@@ -1390,28 +1404,28 @@ public partial class SimaiParser : Parser {
 				ErrorHandler.ReportMatch(this);
 			    Consume();
 			}
-			State = 217;
+			State = 223;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 17206477568L) != 0)) {
 				{
 				{
-				State = 214;
+				State = 220;
 				borrowedCarrierPart();
 				}
 				}
-				State = 219;
+				State = 225;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
-			State = 220;
+			State = 226;
 			Match(BORROW_PATH);
-			State = 225;
+			State = 231;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 17207001856L) != 0)) {
 				{
-				State = 223;
+				State = 229;
 				ErrorHandler.Sync(this);
 				switch (TokenStream.LA(1)) {
 				case T__7:
@@ -1423,13 +1437,13 @@ public partial class SimaiParser : Parser {
 				case NO_STAR:
 				case MODIFIER:
 					{
-					State = 221;
+					State = 227;
 					borrowedCarrierPart();
 					}
 					break;
 				case BORROW_PATH:
 					{
-					State = 222;
+					State = 228;
 					Match(BORROW_PATH);
 					}
 					break;
@@ -1437,7 +1451,7 @@ public partial class SimaiParser : Parser {
 					throw new NoViableAltException(this);
 				}
 				}
-				State = 227;
+				State = 233;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
@@ -1486,62 +1500,62 @@ public partial class SimaiParser : Parser {
 		BorrowedCarrierPartContext _localctx = new BorrowedCarrierPartContext(Context, State);
 		EnterRule(_localctx, 38, RULE_borrowedCarrierPart);
 		try {
-			State = 236;
+			State = 242;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case NOTE_SKIN:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 228;
+				State = 234;
 				noteSkin();
 				}
 				break;
 			case TOUCH_RADIUS:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 229;
+				State = 235;
 				radiusOverride();
 				}
 				break;
 			case MODIFIER:
 				EnterOuterAlt(_localctx, 3);
 				{
-				State = 230;
+				State = 236;
 				Match(MODIFIER);
 				}
 				break;
 			case TAP_TO_STAR:
 				EnterOuterAlt(_localctx, 4);
 				{
-				State = 231;
+				State = 237;
 				Match(TAP_TO_STAR);
 				}
 				break;
 			case STAR_TO_TAP:
 				EnterOuterAlt(_localctx, 5);
 				{
-				State = 232;
+				State = 238;
 				Match(STAR_TO_TAP);
 				}
 				break;
 			case NO_STAR:
 				EnterOuterAlt(_localctx, 6);
 				{
-				State = 233;
+				State = 239;
 				Match(NO_STAR);
 				}
 				break;
 			case T__7:
 				EnterOuterAlt(_localctx, 7);
 				{
-				State = 234;
+				State = 240;
 				Match(T__7);
 				}
 				break;
 			case T__8:
 				EnterOuterAlt(_localctx, 8);
 				{
-				State = 235;
+				State = 241;
 				slideDuration();
 				}
 				break;
@@ -1562,14 +1576,17 @@ public partial class SimaiParser : Parser {
 
 	public partial class SlideCodeNoteContext : ParserRuleContext {
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode SLIDE_CODE() { return GetToken(SimaiParser.SLIDE_CODE, 0); }
-		[System.Diagnostics.DebuggerNonUserCode] public ModifiersContext modifiers() {
-			return GetRuleContext<ModifiersContext>(0);
+		[System.Diagnostics.DebuggerNonUserCode] public ModifiersContext[] modifiers() {
+			return GetRuleContexts<ModifiersContext>();
 		}
-		[System.Diagnostics.DebuggerNonUserCode] public SlideDurationContext[] slideDuration() {
-			return GetRuleContexts<SlideDurationContext>();
+		[System.Diagnostics.DebuggerNonUserCode] public ModifiersContext modifiers(int i) {
+			return GetRuleContext<ModifiersContext>(i);
 		}
-		[System.Diagnostics.DebuggerNonUserCode] public SlideDurationContext slideDuration(int i) {
-			return GetRuleContext<SlideDurationContext>(i);
+		[System.Diagnostics.DebuggerNonUserCode] public SlideDurationContext slideDuration() {
+			return GetRuleContext<SlideDurationContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public NoteSkinContext noteSkin() {
+			return GetRuleContext<NoteSkinContext>(0);
 		}
 		public SlideCodeNoteContext(ParserRuleContext parent, int invokingState)
 			: base(parent, invokingState)
@@ -1592,27 +1609,29 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 238;
-			Match(SLIDE_CODE);
-			State = 240;
-			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,27,Context) ) {
-			case 1:
-				{
-				State = 239;
-				slideDuration();
-				}
-				break;
-			}
-			State = 242;
-			modifiers();
 			State = 244;
+			Match(SLIDE_CODE);
+			State = 245;
+			modifiers();
+			State = 249;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==T__8) {
 				{
-				State = 243;
+				State = 246;
 				slideDuration();
+				State = 247;
+				modifiers();
+				}
+			}
+
+			State = 252;
+			ErrorHandler.Sync(this);
+			_la = TokenStream.LA(1);
+			if (_la==NOTE_SKIN) {
+				{
+				State = 251;
+				noteSkin();
 				}
 			}
 
@@ -1659,7 +1678,7 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 246;
+			State = 254;
 			_la = TokenStream.LA(1);
 			if ( !(_la==KEY || _la==D_ZONE) ) {
 			ErrorHandler.RecoverInline(this);
@@ -1668,17 +1687,17 @@ public partial class SimaiParser : Parser {
 				ErrorHandler.ReportMatch(this);
 			    Consume();
 			}
-			State = 248;
+			State = 256;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==NOTE_SKIN) {
 				{
-				State = 247;
+				State = 255;
 				noteSkin();
 				}
 			}
 
-			State = 250;
+			State = 258;
 			modifiers();
 			}
 		}
@@ -1725,20 +1744,20 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 252;
+			State = 260;
 			Match(TOUCH_AREA);
-			State = 255;
+			State = 263;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case TOUCH_RADIUS:
 				{
-				State = 253;
+				State = 261;
 				radiusOverride();
 				}
 				break;
 			case NOTE_SKIN:
 				{
-				State = 254;
+				State = 262;
 				noteSkin();
 				}
 				break;
@@ -1747,9 +1766,9 @@ public partial class SimaiParser : Parser {
 			default:
 				break;
 			}
-			State = 257;
+			State = 265;
 			Match(TAP_TO_STAR);
-			State = 258;
+			State = 266;
 			modifiers();
 			}
 		}
@@ -1803,7 +1822,7 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 260;
+			State = 268;
 			_la = TokenStream.LA(1);
 			if ( !(_la==KEY || _la==D_ZONE) ) {
 			ErrorHandler.RecoverInline(this);
@@ -1812,40 +1831,40 @@ public partial class SimaiParser : Parser {
 				ErrorHandler.ReportMatch(this);
 			    Consume();
 			}
-			State = 262;
+			State = 270;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==NOTE_SKIN) {
 				{
-				State = 261;
+				State = 269;
 				noteSkin();
 				}
 			}
 
-			State = 264;
+			State = 272;
 			modifiers();
-			State = 265;
-			Match(T__7);
-			State = 266;
-			modifiers();
-			State = 268;
-			ErrorHandler.Sync(this);
-			_la = TokenStream.LA(1);
-			if (_la==NOTE_SKIN) {
-				{
-				State = 267;
-				noteSkin();
-				}
-			}
-
 			State = 273;
+			Match(T__7);
+			State = 274;
+			modifiers();
+			State = 276;
+			ErrorHandler.Sync(this);
+			_la = TokenStream.LA(1);
+			if (_la==NOTE_SKIN) {
+				{
+				State = 275;
+				noteSkin();
+				}
+			}
+
+			State = 281;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==T__8) {
 				{
-				State = 270;
+				State = 278;
 				duration();
-				State = 271;
+				State = 279;
 				modifiers();
 				}
 			}
@@ -1896,7 +1915,7 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 275;
+			State = 283;
 			_la = TokenStream.LA(1);
 			if ( !(_la==KEY || _la==D_ZONE) ) {
 			ErrorHandler.RecoverInline(this);
@@ -1905,11 +1924,11 @@ public partial class SimaiParser : Parser {
 				ErrorHandler.ReportMatch(this);
 			    Consume();
 			}
-			State = 276;
+			State = 284;
 			modifiers();
-			State = 277;
+			State = 285;
 			duration();
-			State = 278;
+			State = 286;
 			modifiers();
 			}
 		}
@@ -1955,20 +1974,20 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 280;
+			State = 288;
 			Match(TOUCH_AREA);
-			State = 283;
+			State = 291;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case TOUCH_RADIUS:
 				{
-				State = 281;
+				State = 289;
 				radiusOverride();
 				}
 				break;
 			case NOTE_SKIN:
 				{
-				State = 282;
+				State = 290;
 				noteSkin();
 				}
 				break;
@@ -1985,7 +2004,7 @@ public partial class SimaiParser : Parser {
 			default:
 				break;
 			}
-			State = 285;
+			State = 293;
 			modifiers();
 			}
 		}
@@ -2038,42 +2057,42 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 287;
-			Match(TOUCH_AREA);
-			State = 289;
-			ErrorHandler.Sync(this);
-			_la = TokenStream.LA(1);
-			if (_la==NOTE_SKIN) {
-				{
-				State = 288;
-				noteSkin();
-				}
-			}
-
-			State = 291;
-			modifiers();
-			State = 292;
-			Match(T__7);
-			State = 293;
-			modifiers();
 			State = 295;
+			Match(TOUCH_AREA);
+			State = 297;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==NOTE_SKIN) {
 				{
-				State = 294;
+				State = 296;
 				noteSkin();
 				}
 			}
 
+			State = 299;
+			modifiers();
 			State = 300;
+			Match(T__7);
+			State = 301;
+			modifiers();
+			State = 303;
+			ErrorHandler.Sync(this);
+			_la = TokenStream.LA(1);
+			if (_la==NOTE_SKIN) {
+				{
+				State = 302;
+				noteSkin();
+				}
+			}
+
+			State = 308;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==T__8) {
 				{
-				State = 297;
+				State = 305;
 				duration();
-				State = 298;
+				State = 306;
 				modifiers();
 				}
 			}
@@ -2123,54 +2142,54 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 303;
+			State = 311;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			do {
 				{
 				{
-				State = 302;
+				State = 310;
 				_localctx.s9 = Match(T__8);
 				_localctx._lp.Add(_localctx.s9);
 				}
 				}
-				State = 305;
+				State = 313;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			} while ( _la==T__8 );
-			State = 310;
+			State = 318;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case KEY:
 			case INT:
 				{
-				State = 307;
+				State = 315;
 				beats();
 				}
 				break;
 			case T__5:
 				{
-				State = 308;
+				State = 316;
 				Match(T__5);
-				State = 309;
+				State = 317;
 				number();
 				}
 				break;
 			default:
 				throw new NoViableAltException(this);
 			}
-			State = 313;
+			State = 321;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			do {
 				{
 				{
-				State = 312;
+				State = 320;
 				_localctx.s10 = Match(T__9);
 				_localctx._rp.Add(_localctx.s10);
 				}
 				}
-				State = 315;
+				State = 323;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			} while ( _la==T__9 );
@@ -2214,11 +2233,11 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 317;
+			State = 325;
 			@int();
-			State = 318;
+			State = 326;
 			Match(T__10);
-			State = 319;
+			State = 327;
 			@int();
 			}
 		}
@@ -2271,60 +2290,60 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 322;
+			State = 330;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			do {
 				{
 				{
-				State = 321;
+				State = 329;
 				_localctx.s9 = Match(T__8);
 				_localctx._lp.Add(_localctx.s9);
 				}
 				}
-				State = 324;
+				State = 332;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			} while ( _la==T__8 );
-			State = 349;
+			State = 357;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,45,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,46,Context) ) {
 			case 1:
 				{
-				State = 326;
+				State = 334;
 				beats();
 				}
 				break;
 			case 2:
 				{
-				State = 327;
+				State = 335;
 				Match(T__5);
-				State = 328;
+				State = 336;
 				number();
 				}
 				break;
 			case 3:
 				{
-				State = 329;
+				State = 337;
 				waitTime();
-				State = 330;
+				State = 338;
 				Match(T__11);
-				State = 331;
+				State = 339;
 				asBpm();
-				State = 332;
+				State = 340;
 				Match(T__5);
-				State = 335;
+				State = 343;
 				ErrorHandler.Sync(this);
-				switch ( Interpreter.AdaptivePredict(TokenStream,42,Context) ) {
+				switch ( Interpreter.AdaptivePredict(TokenStream,43,Context) ) {
 				case 1:
 					{
-					State = 333;
+					State = 341;
 					beats();
 					}
 					break;
 				case 2:
 					{
-					State = 334;
+					State = 342;
 					number();
 					}
 					break;
@@ -2333,22 +2352,22 @@ public partial class SimaiParser : Parser {
 				break;
 			case 4:
 				{
-				State = 337;
+				State = 345;
 				waitTime();
-				State = 338;
+				State = 346;
 				Match(T__11);
-				State = 341;
+				State = 349;
 				ErrorHandler.Sync(this);
-				switch ( Interpreter.AdaptivePredict(TokenStream,43,Context) ) {
+				switch ( Interpreter.AdaptivePredict(TokenStream,44,Context) ) {
 				case 1:
 					{
-					State = 339;
+					State = 347;
 					beats();
 					}
 					break;
 				case 2:
 					{
-					State = 340;
+					State = 348;
 					number();
 					}
 					break;
@@ -2357,22 +2376,22 @@ public partial class SimaiParser : Parser {
 				break;
 			case 5:
 				{
-				State = 343;
+				State = 351;
 				asBpm();
-				State = 344;
+				State = 352;
 				Match(T__5);
-				State = 347;
+				State = 355;
 				ErrorHandler.Sync(this);
-				switch ( Interpreter.AdaptivePredict(TokenStream,44,Context) ) {
+				switch ( Interpreter.AdaptivePredict(TokenStream,45,Context) ) {
 				case 1:
 					{
-					State = 345;
+					State = 353;
 					beats();
 					}
 					break;
 				case 2:
 					{
-					State = 346;
+					State = 354;
 					number();
 					}
 					break;
@@ -2380,18 +2399,18 @@ public partial class SimaiParser : Parser {
 				}
 				break;
 			}
-			State = 352;
+			State = 360;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			do {
 				{
 				{
-				State = 351;
+				State = 359;
 				_localctx.s10 = Match(T__9);
 				_localctx._rp.Add(_localctx.s10);
 				}
 				}
-				State = 354;
+				State = 362;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			} while ( _la==T__9 );
@@ -2432,7 +2451,7 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 356;
+			State = 364;
 			number();
 			}
 		}
@@ -2471,7 +2490,7 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 358;
+			State = 366;
 			number();
 			}
 		}
@@ -2502,6 +2521,9 @@ public partial class SimaiParser : Parser {
 		[System.Diagnostics.DebuggerNonUserCode] public TouchHoldSlideHeadContext touchHoldSlideHead() {
 			return GetRuleContext<TouchHoldSlideHeadContext>(0);
 		}
+		[System.Diagnostics.DebuggerNonUserCode] public NoteSkinContext noteSkin() {
+			return GetRuleContext<NoteSkinContext>(0);
+		}
 		public SlideContext(ParserRuleContext parent, int invokingState)
 			: base(parent, invokingState)
 		{
@@ -2519,39 +2541,50 @@ public partial class SimaiParser : Parser {
 	public SlideContext slide() {
 		SlideContext _localctx = new SlideContext(Context, State);
 		EnterRule(_localctx, 64, RULE_slide);
+		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 364;
+			State = 372;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,47,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,48,Context) ) {
 			case 1:
 				{
-				State = 360;
+				State = 368;
 				tap();
 				}
 				break;
 			case 2:
 				{
-				State = 361;
+				State = 369;
 				touchHead();
 				}
 				break;
 			case 3:
 				{
-				State = 362;
+				State = 370;
 				holdSlideHead();
 				}
 				break;
 			case 4:
 				{
-				State = 363;
+				State = 371;
 				touchHoldSlideHead();
 				}
 				break;
 			}
-			State = 366;
+			State = 374;
 			slideBody();
+			State = 376;
+			ErrorHandler.Sync(this);
+			_la = TokenStream.LA(1);
+			if (_la==NOTE_SKIN) {
+				{
+				State = 375;
+				noteSkin();
+				}
+			}
+
 			}
 		}
 		catch (RecognitionException re) {
@@ -2590,9 +2623,9 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 368;
+			State = 378;
 			Match(TOUCH_AREA);
-			State = 369;
+			State = 379;
 			modifiers();
 			}
 		}
@@ -2608,6 +2641,9 @@ public partial class SimaiParser : Parser {
 	}
 
 	public partial class SharedHeadSlideContext : ParserRuleContext {
+		[System.Diagnostics.DebuggerNonUserCode] public SlideCodeNoteContext slideCodeNote() {
+			return GetRuleContext<SlideCodeNoteContext>(0);
+		}
 		[System.Diagnostics.DebuggerNonUserCode] public SlideBodyContext slideBody() {
 			return GetRuleContext<SlideBodyContext>(0);
 		}
@@ -2635,27 +2671,46 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 371;
+			State = 381;
 			Match(T__12);
-			State = 373;
+			State = 387;
 			ErrorHandler.Sync(this);
-			_la = TokenStream.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 369098752L) != 0)) {
+			switch (TokenStream.LA(1)) {
+			case SLIDE_CODE:
 				{
-				State = 372;
+				State = 382;
+				slideCodeNote();
+				}
+				break;
+			case KEY:
+			case TOUCH_AREA:
+			case D_ZONE:
+			case SLIDE_TYPE:
+				{
+				State = 384;
+				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
-				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 369098752L) != 0)) ) {
-				ErrorHandler.RecoverInline(this);
+				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 369098752L) != 0)) {
+					{
+					State = 383;
+					_la = TokenStream.LA(1);
+					if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 369098752L) != 0)) ) {
+					ErrorHandler.RecoverInline(this);
+					}
+					else {
+						ErrorHandler.ReportMatch(this);
+					    Consume();
+					}
+					}
 				}
-				else {
-					ErrorHandler.ReportMatch(this);
-				    Consume();
-				}
-				}
-			}
 
-			State = 375;
-			slideBody();
+				State = 386;
+				slideBody();
+				}
+				break;
+			default:
+				throw new NoViableAltException(this);
+			}
 			}
 		}
 		catch (RecognitionException re) {
@@ -2720,15 +2775,15 @@ public partial class SimaiParser : Parser {
 		int _la;
 		try {
 			int _alt;
-			State = 408;
+			State = 420;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,51,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,54,Context) ) {
 			case 1:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 377;
+				State = 389;
 				slideType();
-				State = 378;
+				State = 390;
 				_la = TokenStream.LA(1);
 				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 369098752L) != 0)) ) {
 				ErrorHandler.RecoverInline(this);
@@ -2737,18 +2792,18 @@ public partial class SimaiParser : Parser {
 					ErrorHandler.ReportMatch(this);
 				    Consume();
 				}
-				State = 385;
+				State = 397;
 				ErrorHandler.Sync(this);
-				_alt = Interpreter.AdaptivePredict(TokenStream,49,Context);
+				_alt = Interpreter.AdaptivePredict(TokenStream,52,Context);
 				while ( _alt!=2 && _alt!=global::Antlr4.Runtime.Atn.ATN.INVALID_ALT_NUMBER ) {
 					if ( _alt==1 ) {
 						{
 						{
-						State = 379;
+						State = 391;
 						modifiers();
-						State = 380;
+						State = 392;
 						slideType();
-						State = 381;
+						State = 393;
 						_la = TokenStream.LA(1);
 						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 369098752L) != 0)) ) {
 						ErrorHandler.RecoverInline(this);
@@ -2760,24 +2815,24 @@ public partial class SimaiParser : Parser {
 						}
 						} 
 					}
-					State = 387;
+					State = 399;
 					ErrorHandler.Sync(this);
-					_alt = Interpreter.AdaptivePredict(TokenStream,49,Context);
+					_alt = Interpreter.AdaptivePredict(TokenStream,52,Context);
 				}
-				State = 388;
+				State = 400;
 				modifiers();
-				State = 389;
+				State = 401;
 				slideDuration();
-				State = 390;
+				State = 402;
 				modifiers();
 				}
 				break;
 			case 2:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 392;
+				State = 404;
 				slideType();
-				State = 393;
+				State = 405;
 				_la = TokenStream.LA(1);
 				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 369098752L) != 0)) ) {
 				ErrorHandler.RecoverInline(this);
@@ -2786,20 +2841,20 @@ public partial class SimaiParser : Parser {
 					ErrorHandler.ReportMatch(this);
 				    Consume();
 				}
-				State = 401;
+				State = 413;
 				ErrorHandler.Sync(this);
-				_alt = Interpreter.AdaptivePredict(TokenStream,50,Context);
+				_alt = Interpreter.AdaptivePredict(TokenStream,53,Context);
 				while ( _alt!=2 && _alt!=global::Antlr4.Runtime.Atn.ATN.INVALID_ALT_NUMBER ) {
 					if ( _alt==1 ) {
 						{
 						{
-						State = 394;
+						State = 406;
 						modifiers();
-						State = 395;
+						State = 407;
 						slideDuration();
-						State = 396;
+						State = 408;
 						slideType();
-						State = 397;
+						State = 409;
 						_la = TokenStream.LA(1);
 						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 369098752L) != 0)) ) {
 						ErrorHandler.RecoverInline(this);
@@ -2811,15 +2866,15 @@ public partial class SimaiParser : Parser {
 						}
 						} 
 					}
-					State = 403;
+					State = 415;
 					ErrorHandler.Sync(this);
-					_alt = Interpreter.AdaptivePredict(TokenStream,50,Context);
+					_alt = Interpreter.AdaptivePredict(TokenStream,53,Context);
 				}
-				State = 404;
+				State = 416;
 				modifiers();
-				State = 405;
+				State = 417;
 				slideDuration();
-				State = 406;
+				State = 418;
 				modifiers();
 				}
 				break;
@@ -2872,7 +2927,7 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 410;
+			State = 422;
 			_la = TokenStream.LA(1);
 			if ( !(_la==KEY || _la==D_ZONE) ) {
 			ErrorHandler.RecoverInline(this);
@@ -2881,30 +2936,30 @@ public partial class SimaiParser : Parser {
 				ErrorHandler.ReportMatch(this);
 			    Consume();
 			}
-			State = 412;
+			State = 424;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==NOTE_SKIN) {
 				{
-				State = 411;
+				State = 423;
 				noteSkin();
 				}
 			}
 
-			State = 414;
+			State = 426;
 			modifiers();
-			State = 415;
+			State = 427;
 			Match(T__7);
-			State = 416;
+			State = 428;
 			modifiers();
-			State = 420;
+			State = 432;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==T__8) {
 				{
-				State = 417;
+				State = 429;
 				duration();
-				State = 418;
+				State = 430;
 				modifiers();
 				}
 			}
@@ -2957,32 +3012,32 @@ public partial class SimaiParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 422;
+			State = 434;
 			Match(TOUCH_AREA);
-			State = 424;
+			State = 436;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==NOTE_SKIN) {
 				{
-				State = 423;
+				State = 435;
 				noteSkin();
 				}
 			}
 
-			State = 426;
+			State = 438;
 			modifiers();
-			State = 427;
+			State = 439;
 			Match(T__7);
-			State = 428;
+			State = 440;
 			modifiers();
-			State = 432;
+			State = 444;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==T__8) {
 				{
-				State = 429;
+				State = 441;
 				duration();
-				State = 430;
+				State = 442;
 				modifiers();
 				}
 			}
@@ -3001,7 +3056,7 @@ public partial class SimaiParser : Parser {
 	}
 
 	private static int[] _serializedATN = {
-		4,1,35,435,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,7,
+		4,1,35,447,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,7,
 		7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,2,14,7,14,
 		2,15,7,15,2,16,7,16,2,17,7,17,2,18,7,18,2,19,7,19,2,20,7,20,2,21,7,21,
 		2,22,7,22,2,23,7,23,2,24,7,24,2,25,7,25,2,26,7,26,2,27,7,27,2,28,7,28,
@@ -3015,141 +3070,146 @@ public partial class SimaiParser : Parser {
 		12,12,153,1,12,1,12,4,12,158,8,12,11,12,12,12,159,1,13,4,13,163,8,13,11,
 		13,12,13,164,1,13,1,13,1,13,4,13,170,8,13,11,13,12,13,171,1,14,4,14,175,
 		8,14,11,14,12,14,176,1,14,1,14,4,14,181,8,14,11,14,12,14,182,1,15,1,15,
-		1,16,1,16,1,16,1,16,5,16,191,8,16,10,16,12,16,194,9,16,1,16,1,16,1,16,
-		1,16,4,16,200,8,16,11,16,12,16,201,1,16,1,16,1,16,1,16,3,16,208,8,16,1,
-		17,1,17,3,17,212,8,17,1,18,1,18,5,18,216,8,18,10,18,12,18,219,9,18,1,18,
-		1,18,1,18,5,18,224,8,18,10,18,12,18,227,9,18,1,19,1,19,1,19,1,19,1,19,
-		1,19,1,19,1,19,3,19,237,8,19,1,20,1,20,3,20,241,8,20,1,20,1,20,3,20,245,
-		8,20,1,21,1,21,3,21,249,8,21,1,21,1,21,1,22,1,22,1,22,3,22,256,8,22,1,
-		22,1,22,1,22,1,23,1,23,3,23,263,8,23,1,23,1,23,1,23,1,23,3,23,269,8,23,
-		1,23,1,23,1,23,3,23,274,8,23,1,24,1,24,1,24,1,24,1,24,1,25,1,25,1,25,3,
-		25,284,8,25,1,25,1,25,1,26,1,26,3,26,290,8,26,1,26,1,26,1,26,1,26,3,26,
-		296,8,26,1,26,1,26,1,26,3,26,301,8,26,1,27,4,27,304,8,27,11,27,12,27,305,
-		1,27,1,27,1,27,3,27,311,8,27,1,27,4,27,314,8,27,11,27,12,27,315,1,28,1,
-		28,1,28,1,28,1,29,4,29,323,8,29,11,29,12,29,324,1,29,1,29,1,29,1,29,1,
-		29,1,29,1,29,1,29,1,29,3,29,336,8,29,1,29,1,29,1,29,1,29,3,29,342,8,29,
-		1,29,1,29,1,29,1,29,3,29,348,8,29,3,29,350,8,29,1,29,4,29,353,8,29,11,
-		29,12,29,354,1,30,1,30,1,31,1,31,1,32,1,32,1,32,1,32,3,32,365,8,32,1,32,
-		1,32,1,33,1,33,1,33,1,34,1,34,3,34,374,8,34,1,34,1,34,1,35,1,35,1,35,1,
-		35,1,35,1,35,5,35,384,8,35,10,35,12,35,387,9,35,1,35,1,35,1,35,1,35,1,
-		35,1,35,1,35,1,35,1,35,1,35,1,35,5,35,400,8,35,10,35,12,35,403,9,35,1,
-		35,1,35,1,35,1,35,3,35,409,8,35,1,36,1,36,3,36,413,8,36,1,36,1,36,1,36,
-		1,36,1,36,1,36,3,36,421,8,36,1,37,1,37,3,37,425,8,37,1,37,1,37,1,37,1,
-		37,1,37,1,37,3,37,433,8,37,1,37,0,0,38,0,2,4,6,8,10,12,14,16,18,20,22,
-		24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68,70,
-		72,74,0,5,2,0,25,25,31,31,3,0,20,20,23,24,34,34,2,0,2,2,35,35,2,0,25,26,
-		28,28,2,0,25,25,28,28,478,0,76,1,0,0,0,2,78,1,0,0,0,4,80,1,0,0,0,6,83,
-		1,0,0,0,8,96,1,0,0,0,10,101,1,0,0,0,12,109,1,0,0,0,14,126,1,0,0,0,16,132,
-		1,0,0,0,18,134,1,0,0,0,20,137,1,0,0,0,22,146,1,0,0,0,24,151,1,0,0,0,26,
-		162,1,0,0,0,28,174,1,0,0,0,30,184,1,0,0,0,32,207,1,0,0,0,34,209,1,0,0,
-		0,36,213,1,0,0,0,38,236,1,0,0,0,40,238,1,0,0,0,42,246,1,0,0,0,44,252,1,
-		0,0,0,46,260,1,0,0,0,48,275,1,0,0,0,50,280,1,0,0,0,52,287,1,0,0,0,54,303,
-		1,0,0,0,56,317,1,0,0,0,58,322,1,0,0,0,60,356,1,0,0,0,62,358,1,0,0,0,64,
-		364,1,0,0,0,66,368,1,0,0,0,68,371,1,0,0,0,70,408,1,0,0,0,72,410,1,0,0,
-		0,74,422,1,0,0,0,76,77,5,18,0,0,77,1,1,0,0,0,78,79,5,17,0,0,79,3,1,0,0,
-		0,80,81,5,30,0,0,81,5,1,0,0,0,82,84,7,0,0,0,83,82,1,0,0,0,84,85,1,0,0,
-		0,85,83,1,0,0,0,85,86,1,0,0,0,86,7,1,0,0,0,87,92,3,6,3,0,88,90,5,1,0,0,
-		89,91,3,6,3,0,90,89,1,0,0,0,90,91,1,0,0,0,91,93,1,0,0,0,92,88,1,0,0,0,
-		92,93,1,0,0,0,93,97,1,0,0,0,94,95,5,1,0,0,95,97,3,6,3,0,96,87,1,0,0,0,
-		96,94,1,0,0,0,97,9,1,0,0,0,98,100,7,1,0,0,99,98,1,0,0,0,100,103,1,0,0,
-		0,101,99,1,0,0,0,101,102,1,0,0,0,102,11,1,0,0,0,103,101,1,0,0,0,104,105,
-		3,14,7,0,105,106,5,16,0,0,106,108,1,0,0,0,107,104,1,0,0,0,108,111,1,0,
-		0,0,109,107,1,0,0,0,109,110,1,0,0,0,110,112,1,0,0,0,111,109,1,0,0,0,112,
-		114,3,14,7,0,113,115,5,32,0,0,114,113,1,0,0,0,114,115,1,0,0,0,115,116,
-		1,0,0,0,116,117,5,0,0,1,117,13,1,0,0,0,118,125,3,24,12,0,119,125,3,26,
-		13,0,120,125,3,28,14,0,121,125,3,30,15,0,122,125,3,16,8,0,123,125,3,18,
-		9,0,124,118,1,0,0,0,124,119,1,0,0,0,124,120,1,0,0,0,124,121,1,0,0,0,124,
-		122,1,0,0,0,124,123,1,0,0,0,125,128,1,0,0,0,126,124,1,0,0,0,126,127,1,
-		0,0,0,127,130,1,0,0,0,128,126,1,0,0,0,129,131,3,20,10,0,130,129,1,0,0,
-		0,130,131,1,0,0,0,131,15,1,0,0,0,132,133,5,21,0,0,133,17,1,0,0,0,134,135,
-		5,22,0,0,135,19,1,0,0,0,136,138,5,35,0,0,137,136,1,0,0,0,137,138,1,0,0,
-		0,138,139,1,0,0,0,139,143,3,32,16,0,140,142,3,22,11,0,141,140,1,0,0,0,
-		142,145,1,0,0,0,143,141,1,0,0,0,143,144,1,0,0,0,144,21,1,0,0,0,145,143,
-		1,0,0,0,146,148,7,2,0,0,147,149,3,32,16,0,148,147,1,0,0,0,148,149,1,0,
-		0,0,149,23,1,0,0,0,150,152,5,3,0,0,151,150,1,0,0,0,152,153,1,0,0,0,153,
-		151,1,0,0,0,153,154,1,0,0,0,154,155,1,0,0,0,155,157,3,8,4,0,156,158,5,
-		4,0,0,157,156,1,0,0,0,158,159,1,0,0,0,159,157,1,0,0,0,159,160,1,0,0,0,
-		160,25,1,0,0,0,161,163,5,5,0,0,162,161,1,0,0,0,163,164,1,0,0,0,164,162,
-		1,0,0,0,164,165,1,0,0,0,165,166,1,0,0,0,166,167,5,6,0,0,167,169,3,8,4,
-		0,168,170,5,7,0,0,169,168,1,0,0,0,170,171,1,0,0,0,171,169,1,0,0,0,171,
-		172,1,0,0,0,172,27,1,0,0,0,173,175,5,5,0,0,174,173,1,0,0,0,175,176,1,0,
-		0,0,176,174,1,0,0,0,176,177,1,0,0,0,177,178,1,0,0,0,178,180,3,6,3,0,179,
-		181,5,7,0,0,180,179,1,0,0,0,181,182,1,0,0,0,182,180,1,0,0,0,182,183,1,
-		0,0,0,183,29,1,0,0,0,184,185,5,33,0,0,185,31,1,0,0,0,186,208,3,34,17,0,
-		187,208,3,36,18,0,188,192,3,64,32,0,189,191,3,68,34,0,190,189,1,0,0,0,
-		191,194,1,0,0,0,192,190,1,0,0,0,192,193,1,0,0,0,193,208,1,0,0,0,194,192,
-		1,0,0,0,195,208,3,40,20,0,196,208,3,42,21,0,197,208,3,48,24,0,198,200,
-		5,25,0,0,199,198,1,0,0,0,200,201,1,0,0,0,201,199,1,0,0,0,201,202,1,0,0,
-		0,202,208,1,0,0,0,203,208,3,46,23,0,204,208,3,44,22,0,205,208,3,50,25,
-		0,206,208,3,52,26,0,207,186,1,0,0,0,207,187,1,0,0,0,207,188,1,0,0,0,207,
-		195,1,0,0,0,207,196,1,0,0,0,207,197,1,0,0,0,207,199,1,0,0,0,207,203,1,
-		0,0,0,207,204,1,0,0,0,207,205,1,0,0,0,207,206,1,0,0,0,208,33,1,0,0,0,209,
-		211,5,27,0,0,210,212,3,58,29,0,211,210,1,0,0,0,211,212,1,0,0,0,212,35,
-		1,0,0,0,213,217,7,3,0,0,214,216,3,38,19,0,215,214,1,0,0,0,216,219,1,0,
-		0,0,217,215,1,0,0,0,217,218,1,0,0,0,218,220,1,0,0,0,219,217,1,0,0,0,220,
-		225,5,19,0,0,221,224,3,38,19,0,222,224,5,19,0,0,223,221,1,0,0,0,223,222,
-		1,0,0,0,224,227,1,0,0,0,225,223,1,0,0,0,225,226,1,0,0,0,226,37,1,0,0,0,
-		227,225,1,0,0,0,228,237,3,0,0,0,229,237,3,2,1,0,230,237,5,34,0,0,231,237,
-		5,20,0,0,232,237,5,23,0,0,233,237,5,24,0,0,234,237,5,8,0,0,235,237,3,58,
-		29,0,236,228,1,0,0,0,236,229,1,0,0,0,236,230,1,0,0,0,236,231,1,0,0,0,236,
-		232,1,0,0,0,236,233,1,0,0,0,236,234,1,0,0,0,236,235,1,0,0,0,237,39,1,0,
-		0,0,238,240,5,29,0,0,239,241,3,58,29,0,240,239,1,0,0,0,240,241,1,0,0,0,
-		241,242,1,0,0,0,242,244,3,10,5,0,243,245,3,58,29,0,244,243,1,0,0,0,244,
-		245,1,0,0,0,245,41,1,0,0,0,246,248,7,4,0,0,247,249,3,0,0,0,248,247,1,0,
-		0,0,248,249,1,0,0,0,249,250,1,0,0,0,250,251,3,10,5,0,251,43,1,0,0,0,252,
-		255,5,26,0,0,253,256,3,2,1,0,254,256,3,0,0,0,255,253,1,0,0,0,255,254,1,
-		0,0,0,255,256,1,0,0,0,256,257,1,0,0,0,257,258,5,20,0,0,258,259,3,10,5,
-		0,259,45,1,0,0,0,260,262,7,4,0,0,261,263,3,0,0,0,262,261,1,0,0,0,262,263,
-		1,0,0,0,263,264,1,0,0,0,264,265,3,10,5,0,265,266,5,8,0,0,266,268,3,10,
-		5,0,267,269,3,0,0,0,268,267,1,0,0,0,268,269,1,0,0,0,269,273,1,0,0,0,270,
-		271,3,54,27,0,271,272,3,10,5,0,272,274,1,0,0,0,273,270,1,0,0,0,273,274,
-		1,0,0,0,274,47,1,0,0,0,275,276,7,4,0,0,276,277,3,10,5,0,277,278,3,54,27,
-		0,278,279,3,10,5,0,279,49,1,0,0,0,280,283,5,26,0,0,281,284,3,2,1,0,282,
-		284,3,0,0,0,283,281,1,0,0,0,283,282,1,0,0,0,283,284,1,0,0,0,284,285,1,
-		0,0,0,285,286,3,10,5,0,286,51,1,0,0,0,287,289,5,26,0,0,288,290,3,0,0,0,
-		289,288,1,0,0,0,289,290,1,0,0,0,290,291,1,0,0,0,291,292,3,10,5,0,292,293,
-		5,8,0,0,293,295,3,10,5,0,294,296,3,0,0,0,295,294,1,0,0,0,295,296,1,0,0,
-		0,296,300,1,0,0,0,297,298,3,54,27,0,298,299,3,10,5,0,299,301,1,0,0,0,300,
-		297,1,0,0,0,300,301,1,0,0,0,301,53,1,0,0,0,302,304,5,9,0,0,303,302,1,0,
-		0,0,304,305,1,0,0,0,305,303,1,0,0,0,305,306,1,0,0,0,306,310,1,0,0,0,307,
-		311,3,56,28,0,308,309,5,6,0,0,309,311,3,8,4,0,310,307,1,0,0,0,310,308,
-		1,0,0,0,311,313,1,0,0,0,312,314,5,10,0,0,313,312,1,0,0,0,314,315,1,0,0,
-		0,315,313,1,0,0,0,315,316,1,0,0,0,316,55,1,0,0,0,317,318,3,6,3,0,318,319,
-		5,11,0,0,319,320,3,6,3,0,320,57,1,0,0,0,321,323,5,9,0,0,322,321,1,0,0,
-		0,323,324,1,0,0,0,324,322,1,0,0,0,324,325,1,0,0,0,325,349,1,0,0,0,326,
-		350,3,56,28,0,327,328,5,6,0,0,328,350,3,8,4,0,329,330,3,60,30,0,330,331,
-		5,12,0,0,331,332,3,62,31,0,332,335,5,6,0,0,333,336,3,56,28,0,334,336,3,
-		8,4,0,335,333,1,0,0,0,335,334,1,0,0,0,336,350,1,0,0,0,337,338,3,60,30,
-		0,338,341,5,12,0,0,339,342,3,56,28,0,340,342,3,8,4,0,341,339,1,0,0,0,341,
-		340,1,0,0,0,342,350,1,0,0,0,343,344,3,62,31,0,344,347,5,6,0,0,345,348,
-		3,56,28,0,346,348,3,8,4,0,347,345,1,0,0,0,347,346,1,0,0,0,348,350,1,0,
-		0,0,349,326,1,0,0,0,349,327,1,0,0,0,349,329,1,0,0,0,349,337,1,0,0,0,349,
-		343,1,0,0,0,350,352,1,0,0,0,351,353,5,10,0,0,352,351,1,0,0,0,353,354,1,
-		0,0,0,354,352,1,0,0,0,354,355,1,0,0,0,355,59,1,0,0,0,356,357,3,8,4,0,357,
-		61,1,0,0,0,358,359,3,8,4,0,359,63,1,0,0,0,360,365,3,42,21,0,361,365,3,
-		66,33,0,362,365,3,72,36,0,363,365,3,74,37,0,364,360,1,0,0,0,364,361,1,
-		0,0,0,364,362,1,0,0,0,364,363,1,0,0,0,365,366,1,0,0,0,366,367,3,70,35,
-		0,367,65,1,0,0,0,368,369,5,26,0,0,369,370,3,10,5,0,370,67,1,0,0,0,371,
-		373,5,13,0,0,372,374,7,3,0,0,373,372,1,0,0,0,373,374,1,0,0,0,374,375,1,
-		0,0,0,375,376,3,70,35,0,376,69,1,0,0,0,377,378,3,4,2,0,378,385,7,3,0,0,
-		379,380,3,10,5,0,380,381,3,4,2,0,381,382,7,3,0,0,382,384,1,0,0,0,383,379,
-		1,0,0,0,384,387,1,0,0,0,385,383,1,0,0,0,385,386,1,0,0,0,386,388,1,0,0,
-		0,387,385,1,0,0,0,388,389,3,10,5,0,389,390,3,58,29,0,390,391,3,10,5,0,
-		391,409,1,0,0,0,392,393,3,4,2,0,393,401,7,3,0,0,394,395,3,10,5,0,395,396,
-		3,58,29,0,396,397,3,4,2,0,397,398,7,3,0,0,398,400,1,0,0,0,399,394,1,0,
-		0,0,400,403,1,0,0,0,401,399,1,0,0,0,401,402,1,0,0,0,402,404,1,0,0,0,403,
-		401,1,0,0,0,404,405,3,10,5,0,405,406,3,58,29,0,406,407,3,10,5,0,407,409,
-		1,0,0,0,408,377,1,0,0,0,408,392,1,0,0,0,409,71,1,0,0,0,410,412,7,4,0,0,
-		411,413,3,0,0,0,412,411,1,0,0,0,412,413,1,0,0,0,413,414,1,0,0,0,414,415,
-		3,10,5,0,415,416,5,8,0,0,416,420,3,10,5,0,417,418,3,54,27,0,418,419,3,
-		10,5,0,419,421,1,0,0,0,420,417,1,0,0,0,420,421,1,0,0,0,421,73,1,0,0,0,
-		422,424,5,26,0,0,423,425,3,0,0,0,424,423,1,0,0,0,424,425,1,0,0,0,425,426,
-		1,0,0,0,426,427,3,10,5,0,427,428,5,8,0,0,428,432,3,10,5,0,429,430,3,54,
-		27,0,430,431,3,10,5,0,431,433,1,0,0,0,432,429,1,0,0,0,432,433,1,0,0,0,
-		433,75,1,0,0,0,56,85,90,92,96,101,109,114,124,126,130,137,143,148,153,
-		159,164,171,176,182,192,201,207,211,217,223,225,236,240,244,248,255,262,
-		268,273,283,289,295,300,305,310,315,324,335,341,347,349,354,364,373,385,
-		401,408,412,420,424,432
+		1,16,1,16,1,16,1,16,5,16,191,8,16,10,16,12,16,194,9,16,1,16,1,16,5,16,
+		198,8,16,10,16,12,16,201,9,16,1,16,1,16,1,16,4,16,206,8,16,11,16,12,16,
+		207,1,16,1,16,1,16,1,16,3,16,214,8,16,1,17,1,17,3,17,218,8,17,1,18,1,18,
+		5,18,222,8,18,10,18,12,18,225,9,18,1,18,1,18,1,18,5,18,230,8,18,10,18,
+		12,18,233,9,18,1,19,1,19,1,19,1,19,1,19,1,19,1,19,1,19,3,19,243,8,19,1,
+		20,1,20,1,20,1,20,1,20,3,20,250,8,20,1,20,3,20,253,8,20,1,21,1,21,3,21,
+		257,8,21,1,21,1,21,1,22,1,22,1,22,3,22,264,8,22,1,22,1,22,1,22,1,23,1,
+		23,3,23,271,8,23,1,23,1,23,1,23,1,23,3,23,277,8,23,1,23,1,23,1,23,3,23,
+		282,8,23,1,24,1,24,1,24,1,24,1,24,1,25,1,25,1,25,3,25,292,8,25,1,25,1,
+		25,1,26,1,26,3,26,298,8,26,1,26,1,26,1,26,1,26,3,26,304,8,26,1,26,1,26,
+		1,26,3,26,309,8,26,1,27,4,27,312,8,27,11,27,12,27,313,1,27,1,27,1,27,3,
+		27,319,8,27,1,27,4,27,322,8,27,11,27,12,27,323,1,28,1,28,1,28,1,28,1,29,
+		4,29,331,8,29,11,29,12,29,332,1,29,1,29,1,29,1,29,1,29,1,29,1,29,1,29,
+		1,29,3,29,344,8,29,1,29,1,29,1,29,1,29,3,29,350,8,29,1,29,1,29,1,29,1,
+		29,3,29,356,8,29,3,29,358,8,29,1,29,4,29,361,8,29,11,29,12,29,362,1,30,
+		1,30,1,31,1,31,1,32,1,32,1,32,1,32,3,32,373,8,32,1,32,1,32,3,32,377,8,
+		32,1,33,1,33,1,33,1,34,1,34,1,34,3,34,385,8,34,1,34,3,34,388,8,34,1,35,
+		1,35,1,35,1,35,1,35,1,35,5,35,396,8,35,10,35,12,35,399,9,35,1,35,1,35,
+		1,35,1,35,1,35,1,35,1,35,1,35,1,35,1,35,1,35,5,35,412,8,35,10,35,12,35,
+		415,9,35,1,35,1,35,1,35,1,35,3,35,421,8,35,1,36,1,36,3,36,425,8,36,1,36,
+		1,36,1,36,1,36,1,36,1,36,3,36,433,8,36,1,37,1,37,3,37,437,8,37,1,37,1,
+		37,1,37,1,37,1,37,1,37,3,37,445,8,37,1,37,0,0,38,0,2,4,6,8,10,12,14,16,
+		18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,
+		66,68,70,72,74,0,5,2,0,25,25,31,31,3,0,20,20,23,24,34,34,2,0,2,2,35,35,
+		2,0,25,26,28,28,2,0,25,25,28,28,493,0,76,1,0,0,0,2,78,1,0,0,0,4,80,1,0,
+		0,0,6,83,1,0,0,0,8,96,1,0,0,0,10,101,1,0,0,0,12,109,1,0,0,0,14,126,1,0,
+		0,0,16,132,1,0,0,0,18,134,1,0,0,0,20,137,1,0,0,0,22,146,1,0,0,0,24,151,
+		1,0,0,0,26,162,1,0,0,0,28,174,1,0,0,0,30,184,1,0,0,0,32,213,1,0,0,0,34,
+		215,1,0,0,0,36,219,1,0,0,0,38,242,1,0,0,0,40,244,1,0,0,0,42,254,1,0,0,
+		0,44,260,1,0,0,0,46,268,1,0,0,0,48,283,1,0,0,0,50,288,1,0,0,0,52,295,1,
+		0,0,0,54,311,1,0,0,0,56,325,1,0,0,0,58,330,1,0,0,0,60,364,1,0,0,0,62,366,
+		1,0,0,0,64,372,1,0,0,0,66,378,1,0,0,0,68,381,1,0,0,0,70,420,1,0,0,0,72,
+		422,1,0,0,0,74,434,1,0,0,0,76,77,5,18,0,0,77,1,1,0,0,0,78,79,5,17,0,0,
+		79,3,1,0,0,0,80,81,5,30,0,0,81,5,1,0,0,0,82,84,7,0,0,0,83,82,1,0,0,0,84,
+		85,1,0,0,0,85,83,1,0,0,0,85,86,1,0,0,0,86,7,1,0,0,0,87,92,3,6,3,0,88,90,
+		5,1,0,0,89,91,3,6,3,0,90,89,1,0,0,0,90,91,1,0,0,0,91,93,1,0,0,0,92,88,
+		1,0,0,0,92,93,1,0,0,0,93,97,1,0,0,0,94,95,5,1,0,0,95,97,3,6,3,0,96,87,
+		1,0,0,0,96,94,1,0,0,0,97,9,1,0,0,0,98,100,7,1,0,0,99,98,1,0,0,0,100,103,
+		1,0,0,0,101,99,1,0,0,0,101,102,1,0,0,0,102,11,1,0,0,0,103,101,1,0,0,0,
+		104,105,3,14,7,0,105,106,5,16,0,0,106,108,1,0,0,0,107,104,1,0,0,0,108,
+		111,1,0,0,0,109,107,1,0,0,0,109,110,1,0,0,0,110,112,1,0,0,0,111,109,1,
+		0,0,0,112,114,3,14,7,0,113,115,5,32,0,0,114,113,1,0,0,0,114,115,1,0,0,
+		0,115,116,1,0,0,0,116,117,5,0,0,1,117,13,1,0,0,0,118,125,3,24,12,0,119,
+		125,3,26,13,0,120,125,3,28,14,0,121,125,3,30,15,0,122,125,3,16,8,0,123,
+		125,3,18,9,0,124,118,1,0,0,0,124,119,1,0,0,0,124,120,1,0,0,0,124,121,1,
+		0,0,0,124,122,1,0,0,0,124,123,1,0,0,0,125,128,1,0,0,0,126,124,1,0,0,0,
+		126,127,1,0,0,0,127,130,1,0,0,0,128,126,1,0,0,0,129,131,3,20,10,0,130,
+		129,1,0,0,0,130,131,1,0,0,0,131,15,1,0,0,0,132,133,5,21,0,0,133,17,1,0,
+		0,0,134,135,5,22,0,0,135,19,1,0,0,0,136,138,5,35,0,0,137,136,1,0,0,0,137,
+		138,1,0,0,0,138,139,1,0,0,0,139,143,3,32,16,0,140,142,3,22,11,0,141,140,
+		1,0,0,0,142,145,1,0,0,0,143,141,1,0,0,0,143,144,1,0,0,0,144,21,1,0,0,0,
+		145,143,1,0,0,0,146,148,7,2,0,0,147,149,3,32,16,0,148,147,1,0,0,0,148,
+		149,1,0,0,0,149,23,1,0,0,0,150,152,5,3,0,0,151,150,1,0,0,0,152,153,1,0,
+		0,0,153,151,1,0,0,0,153,154,1,0,0,0,154,155,1,0,0,0,155,157,3,8,4,0,156,
+		158,5,4,0,0,157,156,1,0,0,0,158,159,1,0,0,0,159,157,1,0,0,0,159,160,1,
+		0,0,0,160,25,1,0,0,0,161,163,5,5,0,0,162,161,1,0,0,0,163,164,1,0,0,0,164,
+		162,1,0,0,0,164,165,1,0,0,0,165,166,1,0,0,0,166,167,5,6,0,0,167,169,3,
+		8,4,0,168,170,5,7,0,0,169,168,1,0,0,0,170,171,1,0,0,0,171,169,1,0,0,0,
+		171,172,1,0,0,0,172,27,1,0,0,0,173,175,5,5,0,0,174,173,1,0,0,0,175,176,
+		1,0,0,0,176,174,1,0,0,0,176,177,1,0,0,0,177,178,1,0,0,0,178,180,3,6,3,
+		0,179,181,5,7,0,0,180,179,1,0,0,0,181,182,1,0,0,0,182,180,1,0,0,0,182,
+		183,1,0,0,0,183,29,1,0,0,0,184,185,5,33,0,0,185,31,1,0,0,0,186,214,3,34,
+		17,0,187,214,3,36,18,0,188,192,3,64,32,0,189,191,3,68,34,0,190,189,1,0,
+		0,0,191,194,1,0,0,0,192,190,1,0,0,0,192,193,1,0,0,0,193,214,1,0,0,0,194,
+		192,1,0,0,0,195,199,3,40,20,0,196,198,3,68,34,0,197,196,1,0,0,0,198,201,
+		1,0,0,0,199,197,1,0,0,0,199,200,1,0,0,0,200,214,1,0,0,0,201,199,1,0,0,
+		0,202,214,3,42,21,0,203,214,3,48,24,0,204,206,5,25,0,0,205,204,1,0,0,0,
+		206,207,1,0,0,0,207,205,1,0,0,0,207,208,1,0,0,0,208,214,1,0,0,0,209,214,
+		3,46,23,0,210,214,3,44,22,0,211,214,3,50,25,0,212,214,3,52,26,0,213,186,
+		1,0,0,0,213,187,1,0,0,0,213,188,1,0,0,0,213,195,1,0,0,0,213,202,1,0,0,
+		0,213,203,1,0,0,0,213,205,1,0,0,0,213,209,1,0,0,0,213,210,1,0,0,0,213,
+		211,1,0,0,0,213,212,1,0,0,0,214,33,1,0,0,0,215,217,5,27,0,0,216,218,3,
+		58,29,0,217,216,1,0,0,0,217,218,1,0,0,0,218,35,1,0,0,0,219,223,7,3,0,0,
+		220,222,3,38,19,0,221,220,1,0,0,0,222,225,1,0,0,0,223,221,1,0,0,0,223,
+		224,1,0,0,0,224,226,1,0,0,0,225,223,1,0,0,0,226,231,5,19,0,0,227,230,3,
+		38,19,0,228,230,5,19,0,0,229,227,1,0,0,0,229,228,1,0,0,0,230,233,1,0,0,
+		0,231,229,1,0,0,0,231,232,1,0,0,0,232,37,1,0,0,0,233,231,1,0,0,0,234,243,
+		3,0,0,0,235,243,3,2,1,0,236,243,5,34,0,0,237,243,5,20,0,0,238,243,5,23,
+		0,0,239,243,5,24,0,0,240,243,5,8,0,0,241,243,3,58,29,0,242,234,1,0,0,0,
+		242,235,1,0,0,0,242,236,1,0,0,0,242,237,1,0,0,0,242,238,1,0,0,0,242,239,
+		1,0,0,0,242,240,1,0,0,0,242,241,1,0,0,0,243,39,1,0,0,0,244,245,5,29,0,
+		0,245,249,3,10,5,0,246,247,3,58,29,0,247,248,3,10,5,0,248,250,1,0,0,0,
+		249,246,1,0,0,0,249,250,1,0,0,0,250,252,1,0,0,0,251,253,3,0,0,0,252,251,
+		1,0,0,0,252,253,1,0,0,0,253,41,1,0,0,0,254,256,7,4,0,0,255,257,3,0,0,0,
+		256,255,1,0,0,0,256,257,1,0,0,0,257,258,1,0,0,0,258,259,3,10,5,0,259,43,
+		1,0,0,0,260,263,5,26,0,0,261,264,3,2,1,0,262,264,3,0,0,0,263,261,1,0,0,
+		0,263,262,1,0,0,0,263,264,1,0,0,0,264,265,1,0,0,0,265,266,5,20,0,0,266,
+		267,3,10,5,0,267,45,1,0,0,0,268,270,7,4,0,0,269,271,3,0,0,0,270,269,1,
+		0,0,0,270,271,1,0,0,0,271,272,1,0,0,0,272,273,3,10,5,0,273,274,5,8,0,0,
+		274,276,3,10,5,0,275,277,3,0,0,0,276,275,1,0,0,0,276,277,1,0,0,0,277,281,
+		1,0,0,0,278,279,3,54,27,0,279,280,3,10,5,0,280,282,1,0,0,0,281,278,1,0,
+		0,0,281,282,1,0,0,0,282,47,1,0,0,0,283,284,7,4,0,0,284,285,3,10,5,0,285,
+		286,3,54,27,0,286,287,3,10,5,0,287,49,1,0,0,0,288,291,5,26,0,0,289,292,
+		3,2,1,0,290,292,3,0,0,0,291,289,1,0,0,0,291,290,1,0,0,0,291,292,1,0,0,
+		0,292,293,1,0,0,0,293,294,3,10,5,0,294,51,1,0,0,0,295,297,5,26,0,0,296,
+		298,3,0,0,0,297,296,1,0,0,0,297,298,1,0,0,0,298,299,1,0,0,0,299,300,3,
+		10,5,0,300,301,5,8,0,0,301,303,3,10,5,0,302,304,3,0,0,0,303,302,1,0,0,
+		0,303,304,1,0,0,0,304,308,1,0,0,0,305,306,3,54,27,0,306,307,3,10,5,0,307,
+		309,1,0,0,0,308,305,1,0,0,0,308,309,1,0,0,0,309,53,1,0,0,0,310,312,5,9,
+		0,0,311,310,1,0,0,0,312,313,1,0,0,0,313,311,1,0,0,0,313,314,1,0,0,0,314,
+		318,1,0,0,0,315,319,3,56,28,0,316,317,5,6,0,0,317,319,3,8,4,0,318,315,
+		1,0,0,0,318,316,1,0,0,0,319,321,1,0,0,0,320,322,5,10,0,0,321,320,1,0,0,
+		0,322,323,1,0,0,0,323,321,1,0,0,0,323,324,1,0,0,0,324,55,1,0,0,0,325,326,
+		3,6,3,0,326,327,5,11,0,0,327,328,3,6,3,0,328,57,1,0,0,0,329,331,5,9,0,
+		0,330,329,1,0,0,0,331,332,1,0,0,0,332,330,1,0,0,0,332,333,1,0,0,0,333,
+		357,1,0,0,0,334,358,3,56,28,0,335,336,5,6,0,0,336,358,3,8,4,0,337,338,
+		3,60,30,0,338,339,5,12,0,0,339,340,3,62,31,0,340,343,5,6,0,0,341,344,3,
+		56,28,0,342,344,3,8,4,0,343,341,1,0,0,0,343,342,1,0,0,0,344,358,1,0,0,
+		0,345,346,3,60,30,0,346,349,5,12,0,0,347,350,3,56,28,0,348,350,3,8,4,0,
+		349,347,1,0,0,0,349,348,1,0,0,0,350,358,1,0,0,0,351,352,3,62,31,0,352,
+		355,5,6,0,0,353,356,3,56,28,0,354,356,3,8,4,0,355,353,1,0,0,0,355,354,
+		1,0,0,0,356,358,1,0,0,0,357,334,1,0,0,0,357,335,1,0,0,0,357,337,1,0,0,
+		0,357,345,1,0,0,0,357,351,1,0,0,0,358,360,1,0,0,0,359,361,5,10,0,0,360,
+		359,1,0,0,0,361,362,1,0,0,0,362,360,1,0,0,0,362,363,1,0,0,0,363,59,1,0,
+		0,0,364,365,3,8,4,0,365,61,1,0,0,0,366,367,3,8,4,0,367,63,1,0,0,0,368,
+		373,3,42,21,0,369,373,3,66,33,0,370,373,3,72,36,0,371,373,3,74,37,0,372,
+		368,1,0,0,0,372,369,1,0,0,0,372,370,1,0,0,0,372,371,1,0,0,0,373,374,1,
+		0,0,0,374,376,3,70,35,0,375,377,3,0,0,0,376,375,1,0,0,0,376,377,1,0,0,
+		0,377,65,1,0,0,0,378,379,5,26,0,0,379,380,3,10,5,0,380,67,1,0,0,0,381,
+		387,5,13,0,0,382,388,3,40,20,0,383,385,7,3,0,0,384,383,1,0,0,0,384,385,
+		1,0,0,0,385,386,1,0,0,0,386,388,3,70,35,0,387,382,1,0,0,0,387,384,1,0,
+		0,0,388,69,1,0,0,0,389,390,3,4,2,0,390,397,7,3,0,0,391,392,3,10,5,0,392,
+		393,3,4,2,0,393,394,7,3,0,0,394,396,1,0,0,0,395,391,1,0,0,0,396,399,1,
+		0,0,0,397,395,1,0,0,0,397,398,1,0,0,0,398,400,1,0,0,0,399,397,1,0,0,0,
+		400,401,3,10,5,0,401,402,3,58,29,0,402,403,3,10,5,0,403,421,1,0,0,0,404,
+		405,3,4,2,0,405,413,7,3,0,0,406,407,3,10,5,0,407,408,3,58,29,0,408,409,
+		3,4,2,0,409,410,7,3,0,0,410,412,1,0,0,0,411,406,1,0,0,0,412,415,1,0,0,
+		0,413,411,1,0,0,0,413,414,1,0,0,0,414,416,1,0,0,0,415,413,1,0,0,0,416,
+		417,3,10,5,0,417,418,3,58,29,0,418,419,3,10,5,0,419,421,1,0,0,0,420,389,
+		1,0,0,0,420,404,1,0,0,0,421,71,1,0,0,0,422,424,7,4,0,0,423,425,3,0,0,0,
+		424,423,1,0,0,0,424,425,1,0,0,0,425,426,1,0,0,0,426,427,3,10,5,0,427,428,
+		5,8,0,0,428,432,3,10,5,0,429,430,3,54,27,0,430,431,3,10,5,0,431,433,1,
+		0,0,0,432,429,1,0,0,0,432,433,1,0,0,0,433,73,1,0,0,0,434,436,5,26,0,0,
+		435,437,3,0,0,0,436,435,1,0,0,0,436,437,1,0,0,0,437,438,1,0,0,0,438,439,
+		3,10,5,0,439,440,5,8,0,0,440,444,3,10,5,0,441,442,3,54,27,0,442,443,3,
+		10,5,0,443,445,1,0,0,0,444,441,1,0,0,0,444,445,1,0,0,0,445,75,1,0,0,0,
+		59,85,90,92,96,101,109,114,124,126,130,137,143,148,153,159,164,171,176,
+		182,192,199,207,213,217,223,229,231,242,249,252,256,263,270,276,281,291,
+		297,303,308,313,318,323,332,343,349,355,357,362,372,376,384,387,397,413,
+		420,424,432,436,444
 	};
 
 	public static readonly ATN _ATN =

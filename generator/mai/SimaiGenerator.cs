@@ -140,6 +140,19 @@ public class SimaiGenerator : IGenerator<MaiChart>
 
     private string DurationStr(Note note) => DurationStr(note.Time, note.Duration);
     
+    private static string RawSlideExpression(Slide slide)
+    {
+        var head = slide.SharedHeadWith != null ? "*" : slide.NoHead ? "?" : "";
+        var firework = slide.SharedHeadWith == null &&
+            (slide.OwnHead?.IsFirework == true || slide.HeadIsFirework) ? "f" : "";
+        // Explicit seconds retain each branch's independent delay and duration,
+        // even when the branches span different BPM changes.
+        var timing = FormattableString.Invariant(
+            $"[{(decimal)slide.WaitTime.Seconds:0.############################}##{(decimal)slide.Duration.Seconds:0.############################}]");
+        return (slide.SharedHeadWith != null ? head : "") + slide.RawCustomCode +
+            (slide.SharedHeadWith == null ? head : "") + firework + slide.Modifiers + timing;
+    }
+
     public (string, List<Alert>) Generate(MaiChart _chart)
     {
         if (chart != null) throw new Exception(Locale.InstanceMultipleUsage);
@@ -194,23 +207,25 @@ public class SimaiGenerator : IGenerator<MaiChart>
                     area.Length != 0 ? area + key : key.ToString() + (dZone ? "d" : "");
                 var orbitStart = OrbitPosition(slide.StartArea, slide.Key, slide.StartIsDZone);
                 // 处理头
-                if (slide.SharedHeadWith != null) res = "*";
+                if (slide.RawCustomCode != null) res = RawSlideExpression(slide);
+                else if (slide.SharedHeadWith != null) res = "*" + (slide.startKeyOverride >= 0
+                    ? OrbitPosition(slide.StartArea, slide.startKeyOverride, slide.StartIsDZone) : "");
                 else if (slide.OwnHead != null)
                 {
                     var starModifier = slide.OwnHead is not Star ? "@" : "";
-                    res = slide.HasSelectableOrbit ? orbitStart + starModifier + slide.OwnHead.Modifiers :
+                    res = slide.HasNativeTouchGeometry ? orbitStart + starModifier + slide.OwnHead.Modifiers :
                         $"{slide.Key}{(slide.StartIsDZone ? "d" : "")}{starModifier}{slide.OwnHead.Modifiers}";
                 }
-                else if (slide.HasSelectableOrbit && slide.StartArea.Length != 0 && !slide.StartIsDZone)
+                else if (slide.HasNativeTouchGeometry && slide.StartArea.Length != 0 && !slide.StartIsDZone)
                     res = orbitStart + (slide.NoHead ? "?" : "") + (slide.HeadIsBreak ? "b" : "") +
                         (slide.HeadIsMine ? "m" : "") + (slide.HeadIsFirework ? "f" : "");
-                else res = slide.HasSelectableOrbit ? orbitStart + "?" : $"{slide.Key}{(slide.StartIsDZone ? "d" : "")}?";
+                else res = slide.HasNativeTouchGeometry ? orbitStart + "?" : $"{slide.Key}{(slide.StartIsDZone ? "d" : "")}?";
 
                 Rational rollingTime = slide.Time;
                 foreach (var seg in slide.segments)
                 {
-                    res += slide.HasSelectableOrbit ? seg.RawShape ?? seg.Type.ToSimai(seg.StartKey) : seg.Type.ToSimai(seg.StartKey);
-                    res += slide.HasSelectableOrbit ? OrbitPosition(seg.EndArea, seg.EndKey, seg.EndIsDZone) : seg.EndKey.ToString();
+                    res += slide.HasNativeTouchGeometry ? seg.RawShape ?? seg.Type.ToSimai(seg.StartKey) : seg.Type.ToSimai(seg.StartKey);
+                    res += slide.HasNativeTouchGeometry ? OrbitPosition(seg.EndArea, seg.EndKey, seg.EndIsDZone) : seg.EndKey.ToString();
                     
                     if (seg.Duration != null)
                     {
@@ -248,7 +263,7 @@ public class SimaiGenerator : IGenerator<MaiChart>
                         throw new ConversionException(alerts);
                     }
                 }
-                res += slide.Modifiers; // 根据simai文档，slide的全局修饰符（绝赞星星）加在最后一段星星的时间标记的后面
+                if (slide.RawCustomCode == null) res += slide.Modifiers; // 根据simai文档，slide的全局修饰符（绝赞星星）加在最后一段星星的时间标记的后面
 
                 if (slide.SharedHeadWith != null)
                 {

@@ -31,7 +31,7 @@ public partial class SimaiParser
         // A carrier uses one NMTAP placeholder for every visual family. Keep its
         // authored family/Break/Mine/Each classification even without commands.
         chart.HasVisualCommands |= chart.Notes.Any(n => n is BorrowedNote);
-        chart.HasVisualCommands |= chart.Notes.OfType<Slide>().Any(s => s.HasSelectableOrbit);
+        chart.HasVisualCommands |= chart.Notes.OfType<Slide>().Any(s => s.HasSelectableOrbit || s.Skin != null);
         // Bake authored-time values before merging streams. Keep classification
         // even in streams without commands, because another stream may use live commands.
         var changes = new List<VisualChange>();

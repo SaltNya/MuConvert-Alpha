@@ -14,7 +14,7 @@ public partial class SimaiParser
         {
             if (stream.Text.Contains("@*") || stream.Text.Contains("@{"))
                 throw new ArgumentException("Nested independent streams are not supported by Majdata.");
-            var parser = new SimaiParser(chart.DefaultTouchSize == "L1", chart.ClockCount, StrictLevel) { preserveEditorDirectives = true, isIndependentStream = true };
+            var parser = new SimaiParser(chart.DefaultTouchSize == "L1", chart.ClockCount, StrictLevel) { Direct = Direct, preserveEditorDirectives = true, isIndependentStream = true };
             var (local, localAlerts) = parser.Parse("(" + stream.Bpm.ToString(CultureInfo.InvariantCulture) + ")" + stream.Text);
             chart.HasVisualCommands |= local.HasVisualCommands;
             var origin = chart.ToSecond(stream.Time);
@@ -23,6 +23,13 @@ public partial class SimaiParser
             // authored event once, rather than once per note-speed group.
             foreach (var command in local.Commands.Where(c => c.Kind is "text" or "noisezone" || AquaMai.ChartVisuals.MediaCommands.IsKind(c.Kind) || AquaMai.ChartVisuals.PresentationCommands.IsKind(c.Kind)))
                 chart.Commands.Add((Map(local.ToSecond(command.Time)), command.Kind, command.Value));
+            if (local.DirectZones.Count != 0)
+            {
+                var scope = "noise" + ++streamSeq;
+                foreach (var zone in local.DirectZones) chart.DirectZones.Add((Map(local.ToSecond(zone.Time)), zone.Value, scope));
+                foreach (var e in local.AnimationEvents.Where(e => e.Change.Target == "blockarea" || e.Change.Kind == "hs" && e.Change.Target == ""))
+                    chart.AnimationEvents.Add((Map(local.ToSecond(e.Time)), e.Change.At(scope, 0)));
+            }
             foreach (var alert in localAlerts)
             {
                 if (alert.Line.HasValue) alert.Line += stream.Line - 1;
@@ -61,14 +68,18 @@ public partial class SimaiParser
             foreach (var group in groups)
             {
                 var id = "s" + ++streamSeq;
+                var emitted = new Dictionary<(string, Rational), int>();
                 void Put(string kind, Rational time, string value)
                 {
                     // The game sorts equal-time entries without a stable order.
                     // Emit only the last authored state for a scoped key/time.
-                    chart.Commands.RemoveAll(c => c.Kind == kind && c.Time == time && c.Value.StartsWith(id + "="));
-                    chart.Commands.Add((time, kind, id + "=" + value));
+                    var entry = (time, kind, id + "=" + value);
+                    if (emitted.TryGetValue((kind,time), out var index)) chart.Commands[index] = entry;
+                    else { emitted[(kind,time)] = chart.Commands.Count; chart.Commands.Add(entry); }
                 }
                 foreach (var note in group) note.StreamId = id;
+                foreach (var e in local.AnimationEvents.Where(e => e.Change.Kind != "sv" && e.Change.Target != "blockarea"))
+                    chart.AnimationEvents.Add((Map(local.ToSecond(e.Time)), e.Change.At(id,0)));
                 // Copy live state into each existing speed-curve group. The visual
                 // target remains intact and resolves against the note's baked class.
                 foreach (var command in local.Commands.Where(c => AquaMai.ChartVisuals.VisualState.IsKind(c.Kind) && c.Kind.EndsWith('v')))
