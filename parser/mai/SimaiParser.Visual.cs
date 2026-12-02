@@ -64,6 +64,7 @@ public partial class SimaiParser
             if (note is Slide slide)
             {
                 slide.Visual = Build(note, "slide", slide.IsBreak, slide.IsMine);
+                slide.Visual.SuppressGuideStarFade = slide.SharedHeadWithRoot.SuppressGuideStarFade;
                 slide.HeadVisual = Build(note, slide.OwnHead != null ? slide.OwnHead is Star ? "star" : "tap" :
                     slide.StartArea.Length == 0 || slide.StartIsDZone ? "star" : "touch",
                     slide.OwnHead?.IsBreak ?? slide.HeadIsBreak, slide.OwnHead?.IsMine ?? slide.HeadIsMine);

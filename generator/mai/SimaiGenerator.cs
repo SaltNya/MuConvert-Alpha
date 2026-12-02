@@ -142,7 +142,7 @@ public class SimaiGenerator : IGenerator<MaiChart>
     
     private static string RawSlideExpression(Slide slide)
     {
-        var head = slide.SharedHeadWith != null ? "*" : slide.NoHead ? "?" : "";
+        var head = slide.SharedHeadWith != null ? "*" : slide.NoHead ? slide.NoHeadSymbol : "";
         var firework = slide.SharedHeadWith == null &&
             (slide.OwnHead?.IsFirework == true || slide.HeadIsFirework) ? "f" : "";
         // Explicit seconds retain each branch's independent delay and duration,
@@ -213,19 +213,18 @@ public class SimaiGenerator : IGenerator<MaiChart>
                 else if (slide.OwnHead != null)
                 {
                     var starModifier = slide.OwnHead is not Star ? "@" : "";
-                    res = slide.HasNativeTouchGeometry ? orbitStart + starModifier + slide.OwnHead.Modifiers :
-                        $"{slide.Key}{(slide.StartIsDZone ? "d" : "")}{starModifier}{slide.OwnHead.Modifiers}";
+                    res = orbitStart + starModifier + slide.OwnHead.Modifiers;
                 }
-                else if (slide.HasNativeTouchGeometry && slide.StartArea.Length != 0 && !slide.StartIsDZone)
-                    res = orbitStart + (slide.NoHead ? "?" : "") + (slide.HeadIsBreak ? "b" : "") +
+                else if (slide.StartArea.Length != 0 && !slide.StartIsDZone)
+                    res = orbitStart + (slide.NoHead ? slide.NoHeadSymbol : "") + (slide.HeadIsBreak ? "b" : "") +
                         (slide.HeadIsMine ? "m" : "") + (slide.HeadIsFirework ? "f" : "");
-                else res = slide.HasNativeTouchGeometry ? orbitStart + "?" : $"{slide.Key}{(slide.StartIsDZone ? "d" : "")}?";
+                else res = orbitStart + slide.NoHeadSymbol;
 
                 Rational rollingTime = slide.Time;
                 foreach (var seg in slide.segments)
                 {
                     res += slide.HasNativeTouchGeometry ? seg.RawShape ?? seg.Type.ToSimai(seg.StartKey) : seg.Type.ToSimai(seg.StartKey);
-                    res += slide.HasNativeTouchGeometry ? OrbitPosition(seg.EndArea, seg.EndKey, seg.EndIsDZone) : seg.EndKey.ToString();
+                    res += OrbitPosition(seg.EndArea, seg.EndKey, seg.EndIsDZone);
                     
                     if (seg.Duration != null)
                     {

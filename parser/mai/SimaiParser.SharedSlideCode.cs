@@ -85,15 +85,11 @@ public partial class SimaiParser
                 result.OwnHead.IsEx = result.IsEx;
             }
         }
-        if (GetModifier(L.NO_STAR))
+        if (ReadNoHeadModifier(result, out _) && result.OwnHead != null)
         {
-            result.NoHead = true;
-            if (result.OwnHead != null)
-            {
-                var key = result.Key;
-                result.OwnHead = null;
-                result.Key = key;
-            }
+            var key = result.Key;
+            result.OwnHead = null;
+            result.Key = key;
         }
         return result;
     }

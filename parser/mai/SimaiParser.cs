@@ -180,13 +180,11 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
         if (now != 0) throw new Exception(Locale.InstanceMultipleUsage);
         P.ChartContext root;
         
-        if (Direct)
-        {
-            animatedChart = AnimatedCommand.IsMatch(text);
-            // A SlideCode may carry a head modifier between its start key and first route command.
-            text = Regex.Replace(text, @"<(?i:[a-z]+)\*[^>]*>|(?<![a-zA-Z0-9])([1-8])([!?x]+)([A-PQ0-9]+K[1-8])", m =>
-                m.Groups[1].Success ? m.Groups[1].Value+m.Groups[3].Value+m.Groups[2].Value : m.Value);
-        }
+        if (Direct) animatedChart = AnimatedCommand.IsMatch(text);
+        // The lexer reads the whole SlideCode as one token. Move its head modifiers after that token.
+        if (text.IndexOf('K') >= 0)
+            text = Regex.Replace(text, @"<(?i:[a-z]+)\*[^>]*>|(?<![a-zA-Z0-9])([A-E][1-8]|C|[1-8])([!?x]+)([A-PQ0-9]*K[1-8])", m =>
+                m.Groups[1].Success ? m.Groups[1].Value + m.Groups[3].Value + m.Groups[2].Value : m.Value);
         text = Preprocess(text); // 预处理
         
         try
@@ -684,6 +682,14 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
     
     private bool GetModifier(int tokenType) => GetModifier(tokenType, out _);
 
+    private bool ReadNoHeadModifier(Slide slide, out string symbol)
+    {
+        if (!GetModifier(L.NO_STAR, out symbol)) return false;
+        slide.NoHead = true;
+        slide.SuppressGuideStarFade = symbol == "!";
+        return true;
+    }
+
     public sealed override object VisitTap(P.TapContext context)
     {
         currContext = context;
@@ -929,12 +935,11 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
         if (StrictLevel != StrictLevelEnum.Strict && slide.OwnHead is Star)
         { // 在VisitSlide中构造星星头时没有检测到任何特殊修饰符，所以被按常规方法构造了。
             // 这里我们再检查一次，如果有修饰符的话应用之并给警告
-            if (GetModifier(L.NO_STAR, out var t))
+            if (ReadNoHeadModifier(slide, out var t))
             { // 标记了NO_STAR的星星，则不要放head、但是需要手动设置Key
                 var key = slide.OwnHead.Key;
                 slide.OwnHead = null;
                 slide.Key = key;
-                slide.NoHead = true;
                 AddAlert(Warning, string.Format(Locale.FixModifiersOnHead, t));
             }
             else if (GetModifier(L.STAR_TO_TAP, out var t2))
@@ -971,11 +976,10 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
             // 处理星星头
             Tap? head = (Tap)VisitTap(context.tap());
             result.StartIsDZone = head.IsDZone;
-            if (GetModifier(L.NO_STAR))
+            if (ReadNoHeadModifier(result, out _))
             { // 标记了NO_STAR的星星，则不要放head、但是需要手动设置Key
                 result.Key = head.Key;
                 head = null;
-                result.NoHead = true;
             }
             else if (!GetModifier(L.STAR_TO_TAP)) head = new Star(head); // 除非标记了STAR_TO_TAP，否则把tap转为star
             result.OwnHead = head;
@@ -1001,7 +1005,7 @@ public partial class SimaiParser : SimaiBaseVisitor<object>, IParser<MaiChart>
                     else extraModifiers.Add(headTok.Symbol); // ? / ! / $ / @ 等留待 GetModifier / 尾部警告
                 }
             }
-            if (GetModifier(L.NO_STAR)) result.NoHead = true; // touch区起点也可以写?/!去掉touchstar头
+            ReadNoHeadModifier(result, out _);
         }
         
         currNote = result;

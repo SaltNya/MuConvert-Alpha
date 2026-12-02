@@ -128,7 +128,7 @@ GENERATED_BY	MuConvert v{8}
     }
 
     private MA2Line AppendVisualMarker(MA2Line line, AquaMai.ChartVisuals.VisualNote? visual)
-        => chart.HasVisualCommands && visual != null ? line with { Extra = line.Extra.Length == 0 ? visual.Encode() : line.Extra + "\t" + visual.Encode() } : line;
+        => visual != null && (chart.HasVisualCommands || visual.SuppressGuideStarFade) ? line with { Extra = line.Extra.Length == 0 ? visual.Encode() : line.Extra + "\t" + visual.Encode() } : line;
 
     private static MA2Line AppendFakeMarker(MA2Line line, bool fake)
         => fake ? line with { Extra = line.Extra.Length == 0 ? "FK" : line.Extra + "\tFK" } : line;

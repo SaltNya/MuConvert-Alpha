@@ -250,6 +250,11 @@ public class MA2Parser : IParser<MaiChart>
                 if (starHeadText != null && note is Star starHead) { starHead.IsForcedStar = true; starHead.IsFakeRotate = starRotate; }
                 note.IsFake = fake;
                 if (visualText != null) { note.Visual = AquaMai.ChartVisuals.VisualNote.Decode(visualText); note.IgnoreSV = note.Visual.IgnoreSV; chart.HasVisualCommands = true; }
+                if (note is Slide headless && note.Visual?.SuppressGuideStarFade == true)
+                {
+                    headless.NoHead = true;
+                    headless.SuppressGuideStarFade = true;
+                }
                 if (note.Visual?.ExactHeadMsec is double headTime)
                 {
                     note.PresentationHeadOffset = chart.BpmList.ConvertTime(0, (Rational)(decimal)(headTime / 1000), 240, null) - note.Time;
@@ -346,7 +351,7 @@ public class MA2Parser : IParser<MaiChart>
             else if (note is Slide slide)
             {
                 slide.Duration = slide.Duration; // 确保只有最后一段有时间
-                slideLists[slide.Key - 1].Add(slide);
+                if (!slide.NoHead) slideLists[slide.Key - 1].Add(slide);
             }
         }
         pair(); // 最后一个时刻

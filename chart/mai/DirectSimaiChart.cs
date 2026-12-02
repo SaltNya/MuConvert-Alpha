@@ -64,7 +64,7 @@ public static class DirectSimaiChart
             hit.Mine = note.IsMine;
             hit.Stream = note.StreamId ?? "";
             hit.Skin = note.Skin;
-            if (chart.HasVisualCommands && note.Visual != null)
+            if (note.Visual != null && (chart.HasVisualCommands || note.Visual.SuppressGuideStarFade))
             {
                 var shift = EachShift(note);
                 hit.Visual = note.Visual.Encode();

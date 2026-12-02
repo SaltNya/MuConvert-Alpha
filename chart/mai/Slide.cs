@@ -35,6 +35,8 @@ public class Slide : Note
     public Slide? SharedHeadWith;
     public string? HeadStreamId; // Touch star heads may use a different typed curve from their slide body.
     public bool NoHead; // 无头标记（? / !）：按键起点=去星头但保留Key；touch区起点=不输出touchstar
+    public bool SuppressGuideStarFade; // ! waits for launch; ? keeps the guide star fade.
+    internal string NoHeadSymbol => SuppressGuideStarFade ? "!" : "?";
     public string StartArea = ""; // 起点区域：""=按键环，A/B/C/D/E=touch区（B1-5这种）
     public bool StartIsDZone; // Preserve K+d (radius 4.8) separately from touch D (radius 4.1).
     /// <summary>Majdata/AquaMai 自定义滑条 code 直通（Majdata 的 SC shape，如 3Q5K7 / 7Q1K3）：
@@ -134,7 +136,7 @@ public class Slide : Note
             result = OwnHead.DebuggerDisplay();
             if (!(OwnHead is Star)) result += "@"; // Tap形状的头
         }
-        else result = Key + "?"; // 无头
+        else result = Key + NoHeadSymbol; // 无头
 
         var segStart = Key;
         foreach (var s in segments)
